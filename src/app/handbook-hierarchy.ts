@@ -58,6 +58,7 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
     topicIds: [
       "web1",
       "web4",
+      "web-net-basics",
       "web3",
       "webtest1",
       "input1",
