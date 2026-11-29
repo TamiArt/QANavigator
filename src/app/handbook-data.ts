@@ -26,6 +26,7 @@ import { HANDBOOK_PART_6 } from "./handbook-data-part-6";
 import { HANDBOOK_PART_7 } from "./handbook-data-part-7";
 import { HANDBOOK_PART_8 } from "./handbook-data-part-8";
 import { HANDBOOK_PART_9 } from "./handbook-data-part-9";
+import { HANDBOOK_PART_10 } from "./handbook-data-part-10";
 
 const TITLE_OVERRIDES: Record<string, string> = {
   f6: "SDLC и STLC",
@@ -101,7 +102,7 @@ const CORE_TOPICS = [
   ...FOUNDATION_TOPICS,
   ...HANDBOOK_PART_1, ...HANDBOOK_PART_2, ...HANDBOOK_PART_3, ...HANDBOOK_PART_4,
   ...HANDBOOK_PART_5, ...HANDBOOK_PART_6, ...HANDBOOK_PART_7, ...HANDBOOK_PART_8,
-  ...HANDBOOK_PART_9,
+  ...HANDBOOK_PART_9, ...HANDBOOK_PART_10,
   ...VISUAL_UNIQUE_TOPICS,
 ];
 
