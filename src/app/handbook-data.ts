@@ -91,7 +91,7 @@ function normalizeHandbookContent(content: string): string {
 
       if (/^#{4,6}\s+/.test(line)) return line.replace(/^#{4,6}\s+/, "### ");
       if (TABLE_SEPARATOR.test(line) || HORIZONTAL_RULE.test(line)) return "";
-      if (/^\s*\*\s+/.test(line)) return line.replace(/^\s*\*\s+/, "- ");
+      if (/^\s*[-*]\s+/.test(line)) return line.replace(/^\s*[-*]\s+/, "- ");
       if (/^\s*\d+\)\s+/.test(line)) return line.replace(/^(\s*\d+)\)\s+/, "$1. ");
 
       return line;
