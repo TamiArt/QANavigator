@@ -35,7 +35,7 @@
     "test:module6-learning": "node --test scripts/module6-learning.test.mjs",
     "test:workspaces": "node --test scripts/workspaces.test.mjs",
     "test:module10-learning": "node --test scripts/module10-learning.test.mjs",
-    "test:estimation-knowledge": "node --test scripts/estimation-learning.test.mjs"
+    "test:estimation-knowledge": "node --test scripts/estimation-knowledge.test.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
