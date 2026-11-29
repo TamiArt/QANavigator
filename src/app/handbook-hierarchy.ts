@@ -151,19 +151,19 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
     ],
   },
   {
-    id: "14-estimation",
-    title: "14. Оценка и планирование",
-    description: "Оценка трудозатрат QA, декомпозиция задач и планирование тестирования.",
-    topicIds: [
-      "qa-estimation",
-    ],
-  },
-  {
     id: "13-it-glossary",
     title: "13. Словарь IT-терминов",
     description: "Рабочая лексика, профессиональный жаргон и термины из повседневной жизни IT-команды.",
     topicIds: [
       "it-glossary",
+    ],
+  },
+  {
+    id: "14-estimation",
+    title: "14. Оценка и планирование",
+    description: "Оценка трудозатрат QA, декомпозиция задач и планирование тестирования.",
+    topicIds: [
+      "qa-estimation",
     ],
   },
 ];
