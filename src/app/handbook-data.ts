@@ -118,7 +118,7 @@ export const HANDBOOK: HandbookTopic[] = CORE_TOPICS
     title: TITLE_OVERRIDES[topic.id] ?? topic.title,
     content: normalizeHandbookContent(CONTENT_OVERRIDES[topic.id] ?? topic.content),
     category: canonicalCategory(topic),
-    images: VISUAL_IMAGES_BY_TOPIC[topic.id] ?? topic.images,
+    images: [],
   }))
   .sort((left, right) => {
     const leftOrder = ORDER_INDEX.get(left.id) ?? Number.MAX_SAFE_INTEGER;
