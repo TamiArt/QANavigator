@@ -147,6 +147,7 @@ Hot Start — возврат из фона (быстро):
 
 **Потребление ресурсов:**
 | Метрика | Android (Profiler) | iOS (Instruments) |
+| --- | --- | --- |
 | CPU | Android Studio Profiler | Xcode Instruments → Time Profiler |
 | Память | Memory Profiler | Allocations / Leaks |
 | Сеть | Network Profiler | Network |
