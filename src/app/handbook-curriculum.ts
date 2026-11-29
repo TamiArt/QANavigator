@@ -1017,6 +1017,7 @@ export const CURRICULUM_ORDER = [
   "td5",
   "web1",
   "web4",
+  "web-net-basics",
   "web3",
   "webtest1",
   "input1",
