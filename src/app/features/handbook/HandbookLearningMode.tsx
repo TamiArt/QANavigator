@@ -46,16 +46,17 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
     const query = normalizedSearch.toLocaleLowerCase("ru");
     if (!query) return [];
 
-    return HANDBOOK_LEARNING_MODULES.flatMap((searchModule, searchModuleIndex) =>
-      searchModule.lessons.flatMap((lesson, lessonIndex) => {
+    return HANDBOOK_LEARNING_MODULES.flatMap((searchModule, searchModuleIndex) => {
+      const moduleTitle = getModuleTitle(language, searchModule.id, searchModule.title);
+      return searchModule.lessons.flatMap((lesson, lessonIndex) => {
         const lessonTitle = getLearningLessonTitle(lesson, language);
         const lessonContent = getLearningLessonContent(lesson, language);
-        const searchableText = `${searchModule.title}\\n${lessonTitle}\\n${lessonContent}`.toLocaleLowerCase("ru");
+        const searchableText = `${moduleTitle}\\n${lessonTitle}\\n${lessonContent}`.toLocaleLowerCase("ru");
         return searchableText.includes(query)
-          ? [{ moduleIndex: searchModuleIndex, lessonIndex, moduleTitle: getModuleTitle(language, searchModule.id, searchModule.title), lessonTitle, lessonContent, lessonId: lesson.id }]
+          ? [{ moduleIndex: searchModuleIndex, lessonIndex, moduleTitle, lessonTitle, lessonContent, lessonId: lesson.id }]
           : [];
-      }),
-    );
+      });
+    });
   }, [normalizedSearch, language]);
 
   const scrollToLesson = () => {
@@ -192,7 +193,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
                       }}
                       className="block w-full text-left"
                     >
-                      <span className="block text-[11px] text-muted-foreground">{result.moduleTitle}</span>
+                      <span className="block text-[11px] text-muted-foreground"><HighlightedText text={result.moduleTitle} query={normalizedSearch} /></span>
                       <span className="mt-0.5 block text-sm font-medium text-foreground">
                         <HighlightedText text={result.lessonTitle} query={normalizedSearch} />
                       </span>
