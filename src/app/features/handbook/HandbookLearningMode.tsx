@@ -181,23 +181,24 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
             ) : (
               <div className="max-h-80 space-y-2 overflow-y-auto">
                 {searchResults.map((result) => (
-                  <button
-                    key={result.lessonId}
-                    type="button"
-                    onClick={() => {
-                      setModuleIndex(result.moduleIndex);
-                      setActiveIndex(result.lessonIndex);
-                      setSearch("");
-                      scrollToLesson();
-                    }}
-                    className="block w-full rounded-lg border border-border px-3 py-2 text-left transition-colors hover:border-primary/50 hover:bg-muted/40"
-                  >
-                    <span className="block text-[11px] text-muted-foreground">{result.moduleTitle}</span>
-                    <span className="mt-0.5 block text-sm font-medium text-foreground">
-                      <HighlightedText text={result.lessonTitle} query={normalizedSearch} />
-                    </span>
+                  <div key={result.lessonId} className="rounded-lg border border-border px-3 py-2 transition-colors hover:border-primary/50 hover:bg-muted/40">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModuleIndex(result.moduleIndex);
+                        setActiveIndex(result.lessonIndex);
+                        setSearch("");
+                        scrollToLesson();
+                      }}
+                      className="block w-full text-left"
+                    >
+                      <span className="block text-[11px] text-muted-foreground">{result.moduleTitle}</span>
+                      <span className="mt-0.5 block text-sm font-medium text-foreground">
+                        <HighlightedText text={result.lessonTitle} query={normalizedSearch} />
+                      </span>
+                    </button>
                     <SearchMatches content={result.lessonContent} query={normalizedSearch} />
-                  </button>
+                  </div>
                 ))}
               </div>
             )}
