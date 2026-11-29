@@ -12,6 +12,7 @@ export const HANDBOOK_PART_4: HandbookTopic[] = [
 ### Типы мобильных приложений
 
 | Тип | Описание | Примеры | Инструменты |
+| --- | --- | --- | --- |
 | **Native** | Написано для конкретной ОС (Swift/ObjC для iOS, Kotlin/Java для Android) | Instagram, WhatsApp | Appium, XCUITest, Espresso |
 | **Hybrid** | WebView внутри нативной обёртки (Ionic, React Native, Flutter) | Airbnb, Facebook | Appium + ChromeDriver |
 | **PWA** | Прогрессивное веб-приложение, работает в браузере | Starbucks PWA, Twitter Lite | Playwright, Selenium |
@@ -63,6 +64,7 @@ element.click()
 
 ### Инструменты мобильного тестирования
 | Инструмент | Для чего |
+| --- | --- |
 | Android Studio Emulator | Эмулятор Android (бесплатно) |
 | Xcode Simulator | Симулятор iOS (только macOS) |
 | BrowserStack | Реальные устройства в облаке |
@@ -298,6 +300,7 @@ Open source альтернативы [Postman](https://www.postman.com/) (без
 ### Документация и проектирование
 
 | Инструмент | Назначение |
+| --- | --- |
 | Confluence | Вики-документация (требования, процессы) |
 | Notion | Гибкая база знаний команды |
 | Miro | Диаграммы, mindmaps, визуализация тест-стратегии |
@@ -319,6 +322,7 @@ Open source альтернативы [Postman](https://www.postman.com/) (без
 ### WebSocket vs HTTP
 
 | | HTTP | WebSocket |
+| --- | --- | --- |
 | Соединение | Открывается на каждый запрос | Одно постоянное |
 | Инициатор | Только клиент | Клиент и сервер |
 | Overhead | Высокий (заголовки каждый раз) | Низкий |
@@ -501,6 +505,7 @@ test('WebSocket chat', async ({ page }) => {
 ### Браузерное покрытие (2026)
 
 | Браузер | Доля рынка | Движок |
+| --- | --- | --- |
 | Chrome | ~65% | Blink (V8) |
 | Safari | ~19% | WebKit |
 | Firefox | ~4% | Gecko |
@@ -538,6 +543,7 @@ test('WebSocket chat', async ({ page }) => {
 
 **Стандартные breakpoints:**
 | Размер | Диапазон | Устройства |
+| --- | --- | --- |
 | xs | < 576px | Старые смартфоны |
 | sm | 576-767px | Смартфоны (portrait) |
 | md | 768-991px | Планшеты (portrait) |
