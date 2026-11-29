@@ -87,7 +87,7 @@ function normalizeHandbookContent(content: string): string {
       if (inCodeFence) return line;
 
       // A standalone backslash is a Markdown hard-break marker, not content.
-      if (/^\\\\s*$/.test(trimmed)) return "";
+      if (/^\\\s*$/.test(trimmed)) return "";
 
       if (/^#{4,6}\s+/.test(line)) return line.replace(/^#{4,6}\s+/, "### ");
       if (TABLE_SEPARATOR.test(line) || HORIZONTAL_RULE.test(line)) return "";
@@ -97,7 +97,7 @@ function normalizeHandbookContent(content: string): string {
       return line;
     })
     .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\n[ \t]*\n+/g, "\n")
     .trim();
 }
 
