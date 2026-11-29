@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import ts from "typescript";
 
 const hierarchySource = fs.readFileSync("src/app/handbook-hierarchy.ts", "utf8");
 const curriculumSource = fs.readFileSync("src/app/handbook-curriculum.ts", "utf8");
@@ -84,4 +85,29 @@ test("handbook data has balanced template literals and no hidden whitespace haza
   assert.equal(source.includes("\u00a0"), false, "handbook data must not contain non-breaking spaces");
   assert.equal(source.includes("\r"), false, "handbook data must not contain carriage returns");
   assert.equal(source.includes("\t"), false, "handbook data must not contain tab characters");
+});
+
+test("handbook TypeScript sources have no syntax diagnostics", () => {
+  const files = [
+    "src/app/handbook-data-part-1.ts",
+    "src/app/handbook-curriculum.ts",
+    "src/app/handbook-hierarchy.ts",
+  ];
+
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf8");
+    const result = ts.transpileModule(source, {
+      fileName: file,
+      reportDiagnostics: true,
+      compilerOptions: {
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ES2022,
+      },
+    });
+    const errors = (result.diagnostics ?? [])
+      .filter((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error)
+      .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\\n"));
+
+    assert.deepEqual(errors, [], `${file} must not contain TypeScript syntax errors`);
+  }
 });
