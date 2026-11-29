@@ -1,4 +1,4 @@
-import { VISUAL_IMAGES_BY_TOPIC, VISUAL_UNIQUE_TOPICS } from "./handbook-visual-topics";
+import { VISUAL_UNIQUE_TOPICS } from "./handbook-visual-topics";
 import { API_REST_SOAP_CONTENT } from "./handbook-content-api";
 import {
   CURATED_CONTENT,
