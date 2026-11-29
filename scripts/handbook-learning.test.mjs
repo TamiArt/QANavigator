@@ -207,3 +207,18 @@ test("Learning Mode navigation continues across module boundaries and preserves 
   assert.match(source, /<button\s+type="button"\s+onClick=\{markCompleted\}/);
 });
 
+test("Learning Mode searches all modules and lessons, highlights matches, and opens the selected lesson", () => {
+  const source = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
+  assert.match(source, /const \[search, setSearch\] = React\.useState\(""\)/);
+  assert.match(source, /HANDBOOK_LEARNING_MODULES\.flatMap/);
+  assert.match(source, /getLearningLessonContent\(lesson, language\)/);
+  assert.match(source, /searchableText\.includes\(query\)/);
+  assert.match(source, /<HighlightedText text=\{result\.lessonTitle\} query=\{normalizedSearch\} \/>/);
+  assert.match(source, /<SearchMatches content=\{result\.lessonContent\} query=\{normalizedSearch\} \/>/);
+  assert.match(source, /setModuleIndex\(result\.moduleIndex\)/);
+  assert.match(source, /setActiveIndex\(result\.lessonIndex\)/);
+  assert.match(source, /setSearch\(""\)/);
+  assert.match(source, /aria-live="polite"/);
+  assert.match(source, /Очистить поиск/);
+  assert.match(source, /Ничего не найдено/);
+});
