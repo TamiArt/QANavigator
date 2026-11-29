@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
 
-test("QA estimation lesson covers six methods and a clear decision guide", () => {
-  const source = fs.readFileSync("src/app/features/handbook/handbook-learning-module2.ts", "utf8");
+test("QA estimation is available in the knowledge base under the requested title", () => {
+  const source = fs.readFileSync("src/app/handbook-data-part-10.ts", "utf8");
   for (const term of [
-    'id: "m2-12"',
-    "Оценка трудозатрат в тестировании",
+    'id: "qa-estimation"',
+    "Оценка трудозатрат (эстимация) в тестировании",
     "На глаз (экспертная прикидка)",
     "Процент от разработки",
     "Распределение по SDLC и STLC",
@@ -21,10 +21,9 @@ test("QA estimation lesson covers six methods and a clear decision guide", () =>
   ]) assert.ok(source.includes(term), "Missing estimation concept: " + term);
 });
 
-test("PERT example and infographic are registered for the lesson", () => {
-  const source = fs.readFileSync("src/app/features/handbook/handbook-learning-module2.ts", "utf8");
+test("QA estimation is not registered in learning mode", () => {
+  const module = fs.readFileSync("src/app/features/handbook/handbook-learning-module2.ts", "utf8");
   const visual = fs.readFileSync("src/app/features/handbook/LearningInfographic.tsx", "utf8");
-  assert.ok(source.includes("E = (4 + 4 × 6 + 14) / 6 = **7 ч**"));
-  assert.ok(source.includes("σ = (14 − 4) / 6 = **1,67 ч**"));
-  assert.ok(visual.includes('"m2-12": V("layers"'));
+  assert.ok(!module.includes('id: "m2-12"'));
+  assert.ok(!visual.includes('"m2-12": V('));
 });
