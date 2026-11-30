@@ -182,7 +182,9 @@ ${t.tags.join(" ")}`.replace(/\s+/g, " ").toLocaleLowerCase("ru");
 
               {expandedId === topic.id && (
                 <div className="px-4 pb-4 border-t border-border pt-4 space-y-4">
-                  <MarkdownView compact content={topic.content} highlightQuery={search} highlightMatchIndex={activeSearchMatch} />
+                  <div className="handbook-article-content">
+                    <MarkdownView compact content={topic.content} highlightQuery={search} highlightMatchIndex={activeSearchMatch} />
+                  </div>
                   {topic.images && topic.images.length > 0 && (
                     <HandbookImages images={topic.images} />
                   )}

@@ -42,17 +42,17 @@
 }
 
 .dark {
-  --background: #0d1117;
-  --foreground: #e2e8f0;
-  --card: #161b22;
-  --card-foreground: #e2e8f0;
-  --popover: #161b22;
-  --popover-foreground: #e2e8f0;
+  --background: #171d27;
+  --foreground: #e7edf5;
+  --card: #202a38;
+  --card-foreground: #e7edf5;
+  --popover: #202a38;
+  --popover-foreground: #e7edf5;
   --primary: #22d3ee;
-  --primary-foreground: #0d1117;
+  --primary-foreground: #171d27;
   --secondary: #1e3a47;
   --secondary-foreground: #67e8f9;
-  --muted: #1e293b;
+  --muted: #293545;
   --muted-foreground: #94a3b8;
   --accent: #1e3a47;
   --accent-foreground: #67e8f9;
@@ -60,7 +60,7 @@
   --destructive-foreground: #fca5a5;
   --border: rgba(226, 232, 240, 0.08);
   --input: rgba(226, 232, 240, 0.06);
-  --input-background: #1e293b;
+  --input-background: #293545;
   --switch-background: #334155;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
@@ -70,10 +70,10 @@
   --chart-3: #fbbf24;
   --chart-4: #f87171;
   --chart-5: #a78bfa;
-  --sidebar: #161b22;
-  --sidebar-foreground: #e2e8f0;
+  --sidebar: #202a38;
+  --sidebar-foreground: #e7edf5;
   --sidebar-primary: #22d3ee;
-  --sidebar-primary-foreground: #0d1117;
+  --sidebar-primary-foreground: #171d27;
   --sidebar-accent: #1e3a47;
   --sidebar-accent-foreground: #67e8f9;
   --sidebar-border: rgba(226, 232, 240, 0.06);
@@ -180,4 +180,105 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
+}
+
+
+/* Readable typography for Knowledge Base articles only. Learning Mode keeps its own layout. */
+.handbook-article-content {
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.handbook-article-content h2 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.handbook-article-content h2:first-child {
+  margin-top: 0;
+}
+
+.handbook-article-content h3 {
+  margin: 1.25rem 0 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.handbook-article-content h4 {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.handbook-article-content p {
+  margin: 0.55rem 0 0.8rem;
+  line-height: 1.75;
+}
+
+.handbook-article-content ul,
+.handbook-article-content ol {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.handbook-article-content li {
+  margin: 0.3rem 0;
+  padding-left: 0.15rem;
+  line-height: 1.65;
+}
+
+.handbook-article-content strong {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.handbook-article-content blockquote {
+  margin: 1rem 0;
+  border-left: 3px solid var(--primary);
+  padding: 0.65rem 0.9rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+.handbook-article-content pre {
+  margin: 0.8rem 0 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  line-height: 1.55;
+}
+
+.handbook-article-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1rem;
+  font-size: 0.875rem;
+}
+
+.handbook-article-content th,
+.handbook-article-content td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.handbook-article-content th {
+  background: var(--muted);
+  font-weight: 600;
+}
+
+.handbook-article-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
