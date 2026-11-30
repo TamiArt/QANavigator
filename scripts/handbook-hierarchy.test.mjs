@@ -68,25 +68,32 @@ test("merged topic IDs are not visible in the hierarchy", () => {
 
 
 test("handbook data has balanced template literals and no hidden whitespace hazards", () => {
-  const source = fs.readFileSync("src/app/handbook-data-part-1.ts", "utf8");
+  const files = [
+    "src/app/handbook-data-part-1.ts",
+    "src/app/handbook-data-part-3.ts",
+    "src/app/handbook-data-part-5.ts",
+  ];
 
-  let unescapedBackticks = 0;
-  let escaped = false;
-  for (const char of source) {
-    if (char === "\\") {
-      escaped = !escaped;
-      continue;
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf8");
+    let unescapedBackticks = 0;
+    let escaped = false;
+
+    for (const char of source) {
+      if (char === "\\") {
+        escaped = !escaped;
+        continue;
+      }
+      if (char === "`" && !escaped) unescapedBackticks += 1;
+      escaped = false;
     }
-    if (char === "`" && !escaped) unescapedBackticks += 1;
-    escaped = false;
+
+    assert.equal(unescapedBackticks % 2, 0, `${file} must have balanced unescaped template delimiters`);
+    assert.equal(source.includes("\u00a0"), false, `${file} must not contain non-breaking spaces`);
+    assert.equal(source.includes("\r"), false, `${file} must not contain carriage returns`);
+    assert.equal(source.includes("\t"), false, `${file} must not contain tab characters`);
   }
-
-  assert.equal(unescapedBackticks % 2, 0, "handbook data must have balanced unescaped template delimiters");
-  assert.equal(source.includes("\u00a0"), false, "handbook data must not contain non-breaking spaces");
-  assert.equal(source.includes("\r"), false, "handbook data must not contain carriage returns");
-  assert.equal(source.includes("\t"), false, "handbook data must not contain tab characters");
 });
-
 test("handbook TypeScript sources have no syntax diagnostics", () => {
   const files = [
     "src/app/handbook-data-part-1.ts",
