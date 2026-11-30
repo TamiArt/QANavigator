@@ -33,7 +33,7 @@ export function HandbookModule() {
     return HANDBOOK.filter((t) => {
       const searchableText = `${t.title}
 ${t.content}
-${t.tags.join(" ")}`.toLocaleLowerCase("ru");
+${t.tags.join(" ")}`.replace(/\s+/g, " ").toLocaleLowerCase("ru");
       const matchSearch = !query || searchableText.includes(query);
       const matchCat = !activeCategory || t.category === activeCategory;
       const matchLevel = !levelFilter || t.level === levelFilter;
