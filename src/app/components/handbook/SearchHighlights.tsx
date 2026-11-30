@@ -58,8 +58,8 @@ export function SearchMatches({
     const end = Math.min(content.length, position + normalized.length + 125);
     const snippet = content
       .slice(start, end)
-      .replace(new RegExp(String.fromCharCode(96) + "{3}\\\\w*", "g"), " ")
-      .replace(new RegExp("[#*" + String.fromCharCode(96) + ">|\\\\[\\\\]]", "g"), " ")
+      .replace(new RegExp(String.fromCharCode(96) + "{3}[a-zA-Z]*", "g"), " ")
+      .replace(/[#*|>]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
     return { matchIndex, snippet: (start ? "…" : "") + snippet + (end < content.length ? "…" : "") };
