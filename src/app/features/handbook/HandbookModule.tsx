@@ -20,12 +20,20 @@ export function HandbookModule() {
   const [levelFilter, setLevelFilter] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [cheatSheet, setCheatSheet] = useState(false);
-  const [learningMode, setLearningMode] = useState(false);\n  const [activeSearchMatch, setActiveSearchMatch] = useState<number | null>(null);\n\n  useEffect(() => {\n    if (expandedId === null || activeSearchMatch === null) return;\n    document.getElementById("handbook-search-target")?.scrollIntoView({ behavior: "smooth", block: "center" });\n  }, [expandedId, activeSearchMatch]);
+  const [learningMode, setLearningMode] = useState(false);
+  const [activeSearchMatch, setActiveSearchMatch] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (expandedId === null || activeSearchMatch === null) return;
+    document.getElementById("handbook-search-target")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [expandedId, activeSearchMatch]);
 
   const filtered = useMemo(() => {
     const query = normalizeSearchQuery(search).toLocaleLowerCase("ru");
     return HANDBOOK.filter((t) => {
-      const searchableText = `${t.title}\n${t.content}\n${t.tags.join(" ")}`.toLocaleLowerCase("ru");
+      const searchableText = `${t.title}
+${t.content}
+${t.tags.join(" ")}`.toLocaleLowerCase("ru");
       const matchSearch = !query || searchableText.includes(query);
       const matchCat = !activeCategory || t.category === activeCategory;
       const matchLevel = !levelFilter || t.level === levelFilter;
