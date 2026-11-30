@@ -60,6 +60,7 @@ export function SearchMatches({
     const snippet = content
       .slice(start, end)
       .replace(new RegExp(String.fromCharCode(96) + "{3}[a-zA-Z]*", "g"), " ")
+      .replace(new RegExp(String.fromCharCode(96), "g"), "")
       .replace(/[#*|>]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
