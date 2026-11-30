@@ -1,4 +1,5 @@
 import type { HandbookTopic } from "./handbook-data";
+import crowdtestingContent from "./data/handbook/topics/crowdtesting.md?raw";
 
 const image = (file: string, alt: string) => ({
   src: new URL(`../../knowledge-base-inbox/images/${file}`, import.meta.url).href,
@@ -45,8 +46,6 @@ export const VISUAL_UNIQUE_TOPICS: HandbookTopic[] = [{
   category: "Виды тестирования",
   level: "intermediate",
   tags: ["crowdtesting", "устройства", "локализация"],
-  content: `## Крауд-тестирование
-
-Крауд-тестирование привлекает распределённую группу исполнителей и подходит для проверки продукта на реальных устройствах, сетях и локалях. До запуска фиксируют область проверки, требования к доказательствам, правила работы с дублями, конфиденциальными данными и критерии приёмки дефекта. Оно дополняет, но не заменяет управляемое функциональное и регрессионное тестирование команды.`,
+  content: crowdtestingContent,
   images: [image("Крауд тест .png", "Крауд-тестирование")],
 }];
