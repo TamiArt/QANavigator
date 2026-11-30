@@ -43,28 +43,26 @@ export function SearchMatches({
   const normalized = normalizeSearchQuery(query);
   if (!normalized) return null;
 
-  const plainText = content
-    .replace(new RegExp("\\x60{3}[\\\\s\\\\S]*?\\x60{3}", "g"), (value) => value.replace(/\\x60{3}\\w*/g, " "))
-    .replace(/[#*\\x60>|[\\]]/g, " ")
-    .replace(/\\s+/g, " ")
-    .trim();
-  const lowerText = plainText.toLocaleLowerCase("ru");
+  const lowerContent = content.toLocaleLowerCase("ru");
   const lowerQuery = normalized.toLocaleLowerCase("ru");
   const matches: number[] = [];
-  let cursor = lowerText.indexOf(lowerQuery);
+  let cursor = lowerContent.indexOf(lowerQuery);
   while (cursor !== -1 && matches.length < 3) {
     matches.push(cursor);
-    cursor = lowerText.indexOf(lowerQuery, cursor + lowerQuery.length);
+    cursor = lowerContent.indexOf(lowerQuery, cursor + lowerQuery.length);
   }
   if (!matches.length) return null;
 
   const snippets = matches.map((position, matchIndex) => {
     const start = Math.max(0, position - 85);
-    const end = Math.min(plainText.length, position + normalized.length + 125);
-    return {
-      matchIndex,
-      snippet: (start ? "…" : "") + plainText.slice(start, end) + (end < plainText.length ? "…" : ""),
-    };
+    const end = Math.min(content.length, position + normalized.length + 125);
+    const snippet = content
+      .slice(start, end)
+      .replace(new RegExp(String.fromCharCode(96) + "{3}\\\\w*", "g"), " ")
+      .replace(new RegExp("[#*" + String.fromCharCode(96) + ">|\\\\[\\\\]]", "g"), " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    return { matchIndex, snippet: (start ? "…" : "") + snippet + (end < content.length ? "…" : "") };
   });
 
   return (
