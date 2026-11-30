@@ -181,26 +181,35 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
               </p>
             ) : (
               <div className="max-h-80 space-y-2 overflow-y-auto">
-                {searchResults.map((result) => (
-                  <div key={result.lessonId} className="rounded-lg border border-border px-3 py-2 transition-colors hover:border-primary/50 hover:bg-muted/40">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setModuleIndex(result.moduleIndex);
-                        setActiveIndex(result.lessonIndex);
-                        setSearch("");
-                        scrollToLesson();
+                {searchResults.map((result) => {
+                  const openResult = () => {
+                    setModuleIndex(result.moduleIndex);
+                    setActiveIndex(result.lessonIndex);
+                    setSearch("");
+                    scrollToLesson();
+                  };
+
+                  return (
+                    <div
+                      key={result.lessonId}
+                      role="button"
+                      tabIndex={0}
+                      onClick={openResult}
+                      onKeyDown={(event) => {
+                        if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
+                        event.preventDefault();
+                        openResult();
                       }}
-                      className="block w-full text-left"
+                      className="cursor-pointer rounded-lg border border-border px-3 py-2 text-left transition-colors hover:border-primary/50 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <span className="block text-[11px] text-muted-foreground"><HighlightedText text={result.moduleTitle} query={normalizedSearch} /></span>
                       <span className="mt-0.5 block text-sm font-medium text-foreground">
                         <HighlightedText text={result.lessonTitle} query={normalizedSearch} />
                       </span>
-                    </button>
-                    <SearchMatches content={result.lessonContent} query={normalizedSearch} />
-                  </div>
-                ))}
+                      <SearchMatches content={result.lessonContent} query={normalizedSearch} onSelect={() => openResult()} />
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
