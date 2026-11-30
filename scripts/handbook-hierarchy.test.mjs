@@ -70,8 +70,15 @@ test("merged topic IDs are not visible in the hierarchy", () => {
 test("handbook data has balanced template literals and no hidden whitespace hazards", () => {
   const files = [
     "src/app/handbook-data-part-1.ts",
+    "src/app/handbook-data-part-2.ts",
     "src/app/handbook-data-part-3.ts",
+    "src/app/handbook-data-part-4.ts",
     "src/app/handbook-data-part-5.ts",
+    "src/app/handbook-data-part-6.ts",
+    "src/app/handbook-data-part-7.ts",
+    "src/app/handbook-data-part-8.ts",
+    "src/app/handbook-data-part-9.ts",
+    "src/app/handbook-data-part-10.ts",
   ];
 
   for (const file of files) {
@@ -97,8 +104,15 @@ test("handbook data has balanced template literals and no hidden whitespace haza
 test("handbook TypeScript sources have no syntax diagnostics", () => {
   const files = [
     "src/app/handbook-data-part-1.ts",
+    "src/app/handbook-data-part-2.ts",
     "src/app/handbook-data-part-3.ts",
+    "src/app/handbook-data-part-4.ts",
     "src/app/handbook-data-part-5.ts",
+    "src/app/handbook-data-part-6.ts",
+    "src/app/handbook-data-part-7.ts",
+    "src/app/handbook-data-part-8.ts",
+    "src/app/handbook-data-part-9.ts",
+    "src/app/handbook-data-part-10.ts",
     "src/app/handbook-data.ts",
     "src/app/handbook-curriculum.ts",
     "src/app/handbook-hierarchy.ts",
