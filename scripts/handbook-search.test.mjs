@@ -42,8 +42,8 @@ test("cookie topic covers lifecycle, tracking and browser restrictions", () => {
 });
 
 test("knowledge base normalization removes hidden characters and repeated spacing", () => {
-  assert.match(dataSource, /\\u00AD/);
-  assert.match(dataSource, /\\u00A0/);
-  assert.match(dataSource, /\\[ \\t\\]\{2,\}/);
-  assert.match(dataSource, /tags: topic\\.tags\\.map\\(normalizeHandbookLabel\\)/);
+  assert.ok(dataSource.includes("\\u00AD"));
+  assert.ok(dataSource.includes("\\u00A0"));
+  assert.ok(dataSource.includes("tags: topic.tags.map(normalizeHandbookLabel)"));
+  assert.match(dataSource, /replace\(\/\[ \\t\]\{2,\}\/g/);
 });
