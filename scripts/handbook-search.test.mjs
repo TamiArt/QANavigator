@@ -30,7 +30,7 @@ test("search navigation changes only the Knowledge Base, not Learning Mode", () 
 });
 
 test("network fundamentals include URL parts, IPv4 conversion, IPv6 and DNS", () => {
-  for (const phrase of ["Uniform Resource Locator", "Порт", "Query-параметры", "Фрагмент", "IPv4", "IPv6", "11000000", "DNS-резолвер", "TTL", "MAC-адрес"]) {
+  for (const phrase of ["Uniform Resource Locator", "Порт", "Параметры", "Фрагмент", "IPv4", "IPv6", "11000000", "DNS-резолвер", "TTL", "MAC-адрес"]) {
     assert.ok(networkSource.includes(phrase), "missing network topic detail: " + phrase);
   }
 });
