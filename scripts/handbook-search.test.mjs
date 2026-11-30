@@ -36,7 +36,7 @@ test("network fundamentals include URL parts, IPv4 conversion, IPv6 and DNS", ()
 });
 
 test("cookie topic covers lifecycle, tracking and browser restrictions", () => {
-  for (const phrase of ["Сессионные", "Persistent Cookie", "clickid", "third-party cookies", "блокируются", "согласия на аналитику"]) {
+  for (const phrase of ["Сессионные", "persistent cookies", "clickid", "third-party cookies", "блокируются", "согласия на аналитику"]) {
     assert.ok(storageSource.includes(phrase), "missing cookie topic detail: " + phrase);
   }
 });
