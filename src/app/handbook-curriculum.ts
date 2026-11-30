@@ -4,6 +4,7 @@ import foundationFundamentalsRequirementsContent from "./data/handbook/foundatio
 import foundationFundamentalsClassificationContent from "./data/handbook/foundations/fundamentals-classification.md?raw";
 import foundationFundamentalsDevelopmentModelsContent from "./data/handbook/foundations/fundamentals-development-models.md?raw";
 import foundationItGlossaryContent from "./data/handbook/foundations/it-glossary.md?raw";
+import foundationLogsContent from "./data/handbook/foundations/logs.md?raw";
 import curatedF6Content from "./data/handbook/overrides/f6.md?raw";
 import curatedF8Content from "./data/handbook/overrides/f8.md?raw";
 import curatedAuto3Content from "./data/handbook/overrides/auto3.md?raw";
@@ -53,6 +54,14 @@ export const FOUNDATION_TOPICS: HandbookTopic[] = [
     images: [],
     content: foundationItGlossaryContent,
   },
+  {
+    id: "fundamentals-logs",
+    title: "Логи: виды, уровни и применение в QA",
+    category: "Основы тестирования",
+    level: "beginner",
+    tags: ["логи", "logging", "log levels", "DEBUG", "ERROR", "мониторинг", "отладка", "безопасность"],
+    content: foundationLogsContent,
+  },
 ];
 
 export const CURATED_CONTENT: Record<string, string> = {
@@ -89,6 +98,7 @@ export const CURRICULUM_ORDER = [
   "f1",
   "f2",
   "fundamentals-development-models",
+  "fundamentals-logs",
   "f6",
   "f8",
   "f4",

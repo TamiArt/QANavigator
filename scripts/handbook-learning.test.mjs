@@ -215,7 +215,12 @@ test("Learning Mode searches all modules and lessons, highlights matches, and op
   assert.match(source, /getLearningLessonContent\(lesson, language\)/);
   assert.match(source, /searchableText\.includes\(query\)/);
   assert.match(source, /<HighlightedText text=\{result\.lessonTitle\} query=\{normalizedSearch\} \/>/);
-  assert.match(source, /<SearchMatches\b(?=[^>]*\bcontent=\{result\.lessonContent\})(?=[^>]*\bquery=\{normalizedSearch\})[^>]*\/>/);
+  const searchMatchesStart = source.indexOf("<SearchMatches");
+  const searchMatchesEnd = source.indexOf("/>", searchMatchesStart);
+  assert.ok(searchMatchesStart !== -1 && searchMatchesEnd !== -1, "SearchMatches component must be rendered");
+  const searchMatchesTag = source.slice(searchMatchesStart, searchMatchesEnd);
+  assert.ok(searchMatchesTag.includes("content={result.lessonContent}"), "SearchMatches must receive lesson content");
+  assert.ok(searchMatchesTag.includes("query={normalizedSearch}"), "SearchMatches must receive the normalized search query");
   assert.match(source, /setModuleIndex\(result\.moduleIndex\)/);
   assert.match(source, /setActiveIndex\(result\.lessonIndex\)/);
   assert.match(source, /setSearch\(""\)/);
