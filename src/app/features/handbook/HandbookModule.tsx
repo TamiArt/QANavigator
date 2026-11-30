@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { BookOpen, Search, Star, ChevronDown, ArrowRight, ChevronUp, GraduationCap } from "lucide-react";
 import { useApp } from "../../core/app-context";
 import { translate } from "../../core/i18n";
@@ -20,7 +20,7 @@ export function HandbookModule() {
   const [levelFilter, setLevelFilter] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [cheatSheet, setCheatSheet] = useState(false);
-  const [learningMode, setLearningMode] = useState(false);
+  const [learningMode, setLearningMode] = useState(false);\n  const [activeSearchMatch, setActiveSearchMatch] = useState<number | null>(null);\n\n  useEffect(() => {\n    if (expandedId === null || activeSearchMatch === null) return;\n    document.getElementById("handbook-search-target")?.scrollIntoView({ behavior: "smooth", block: "center" });\n  }, [expandedId, activeSearchMatch]);
 
   const filtered = useMemo(() => {
     const query = normalizeSearchQuery(search).toLocaleLowerCase("ru");
@@ -66,7 +66,7 @@ export function HandbookModule() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setActiveSearchMatch(null); }}
             placeholder={translate(language, "handbook.search")}
             className="w-full bg-input-background border border-border rounded-xl pl-9 pr-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-primary focus:outline-none"
           />
@@ -141,7 +141,7 @@ export function HandbookModule() {
               <div
                 role="button"
                 tabIndex={0}
-                onClick={() => setExpandedId(expandedId === topic.id ? null : topic.id)}
+                onClick={() => { setExpandedId(expandedId === topic.id ? null : topic.id); setActiveSearchMatch(null); }}
                 onKeyDown={(e) => e.key === "Enter" && setExpandedId(expandedId === topic.id ? null : topic.id)}
                 className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/30 transition-colors cursor-pointer"
               >
@@ -157,7 +157,7 @@ export function HandbookModule() {
                       <span key={tag} className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded font-mono"><HighlightedText text={tag} query={search} /></span>
                     ))}
                   </div>
-                  <SearchMatches content={topic.content} query={search} />
+                  <SearchMatches content={topic.content} query={search} onSelect={(matchIndex) => { setExpandedId(topic.id); setActiveSearchMatch(matchIndex); }} />
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
@@ -172,7 +172,7 @@ export function HandbookModule() {
 
               {expandedId === topic.id && (
                 <div className="px-4 pb-4 border-t border-border pt-4 space-y-4">
-                  <MarkdownView content={topic.content} />
+                  <MarkdownView content={topic.content} highlightQuery={search} highlightMatchIndex={activeSearchMatch} />
                   {topic.images && topic.images.length > 0 && (
                     <HandbookImages images={topic.images} />
                   )}
