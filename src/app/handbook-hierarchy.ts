@@ -60,6 +60,7 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
       "web1",
       "web4",
       "web-net-basics",
+      "network-sniffer",
       "web3",
       "webtest1",
       "input1",

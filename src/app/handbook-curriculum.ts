@@ -99,6 +99,7 @@ export const CURRICULUM_ORDER = [
   "f2",
   "fundamentals-development-models",
   "fundamentals-logs",
+  "network-sniffer",
   "f6",
   "f8",
   "f4",
