@@ -43,19 +43,20 @@ export function SearchMatches({
   const normalized = normalizeSearchQuery(query);
   if (!normalized) return null;
 
-  const lowerContent = content.toLocaleLowerCase("ru");
-  const lowerQuery = normalized.toLocaleLowerCase("ru");
-  const matches: number[] = [];
-  let cursor = lowerContent.indexOf(lowerQuery);
-  while (cursor !== -1 && matches.length < 3) {
-    matches.push(cursor);
-    cursor = lowerContent.indexOf(lowerQuery, cursor + lowerQuery.length);
-  }
+  const escapeRegex = (value: string) => {
+    const special = "\\^$.*+?()[]{}|";
+    return Array.from(value)
+      .map((character) => special.includes(character) ? "\\" + character : character)
+      .join("");
+  };
+  const matcher = new RegExp(normalized.split(/\s+/).map(escapeRegex).join("\\s+"), "giu");
+  const matches = Array.from(content.matchAll(matcher));
   if (!matches.length) return null;
 
-  const snippets = matches.map((position, matchIndex) => {
+  const snippets = matches.slice(0, 3).map((match, matchIndex) => {
+    const position = match.index ?? 0;
     const start = Math.max(0, position - 85);
-    const end = Math.min(content.length, position + normalized.length + 125);
+    const end = Math.min(content.length, position + match[0].length + 125);
     const snippet = content
       .slice(start, end)
       .replace(new RegExp(String.fromCharCode(96) + "{3}[a-zA-Z]*", "g"), " ")
