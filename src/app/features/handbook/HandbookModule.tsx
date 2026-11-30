@@ -150,7 +150,7 @@ ${t.tags.join(" ")}`.replace(/\s+/g, " ").toLocaleLowerCase("ru");
                 role="button"
                 tabIndex={0}
                 onClick={() => { setExpandedId(expandedId === topic.id ? null : topic.id); setActiveSearchMatch(null); }}
-                onKeyDown={(e) => e.key === "Enter" && setExpandedId(expandedId === topic.id ? null : topic.id)}
+                onKeyDown={(e) => { if (e.target !== e.currentTarget || e.key !== "Enter") return; setExpandedId(expandedId === topic.id ? null : topic.id); setActiveSearchMatch(null); }}
                 className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-muted/30 transition-colors cursor-pointer"
               >
                 <div className="flex-1 min-w-0">
@@ -165,7 +165,7 @@ ${t.tags.join(" ")}`.replace(/\s+/g, " ").toLocaleLowerCase("ru");
                       <span key={tag} className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded font-mono"><HighlightedText text={tag} query={search} /></span>
                     ))}
                   </div>
-                  <SearchMatches content={topic.content} query={search} onSelect={(matchIndex) => { setExpandedId(topic.id); setActiveSearchMatch(matchIndex); }} />
+
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
@@ -177,6 +177,8 @@ ${t.tags.join(" ")}`.replace(/\s+/g, " ").toLocaleLowerCase("ru");
                   {expandedId === topic.id ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
                 </div>
               </div>
+
+              <SearchMatches content={topic.content} query={search} onSelect={(matchIndex) => { setExpandedId(topic.id); setActiveSearchMatch(matchIndex); }} />
 
               {expandedId === topic.id && (
                 <div className="px-4 pb-4 border-t border-border pt-4 space-y-4">
