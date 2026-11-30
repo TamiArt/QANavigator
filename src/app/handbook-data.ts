@@ -75,6 +75,7 @@ function normalizeHandbookContent(content: string): string {
   return content
     .replace(/[\u200B-\u200D\uFEFF]/g, "")
     .replace(/\u00A0/g, " ")
+    .replace(/[\u00AD\u034F\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
     .split("\n")
     .map((rawLine) => {
       const line = rawLine.replace(/\s+$/g, "");
@@ -94,7 +95,7 @@ function normalizeHandbookContent(content: string): string {
       if (/^\s*[-*]\s+/.test(line)) return line.replace(/^\s*[-*]\s+/, "- ");
       if (/^\s*\d+\)\s+/.test(line)) return line.replace(/^(\s*\d+)\)\s+/, "$1. ");
 
-      return line;
+      return line.replace(/[ \t]{2,}/g, " ").trimEnd();
     })
     .join("\n")
     .replace(/\n[ \t]*\n+/g, "\n")
@@ -111,13 +112,22 @@ const CORE_TOPICS = [
 
 const ORDER_INDEX = new Map(CURRICULUM_ORDER.map((id, index) => [id, index]));
 
+function normalizeHandbookLabel(value: string): string {
+  return value
+    .replace(/[\u00AD\u034F\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
 export const HANDBOOK: HandbookTopic[] = CORE_TOPICS
   .filter((topic) => !MERGED_TOPIC_IDS.has(topic.id))
   .map((topic) => ({
     ...topic,
-    title: TITLE_OVERRIDES[topic.id] ?? topic.title,
+    title: normalizeHandbookLabel(TITLE_OVERRIDES[topic.id] ?? topic.title),
     content: normalizeHandbookContent(CONTENT_OVERRIDES[topic.id] ?? topic.content),
-    category: canonicalCategory(topic),
+    category: normalizeHandbookLabel(canonicalCategory(topic)),
+    tags: topic.tags.map(normalizeHandbookLabel),
     images: [],
   }))
   .sort((left, right) => {
