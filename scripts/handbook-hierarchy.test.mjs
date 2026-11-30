@@ -89,7 +89,7 @@ test("handbook data has balanced template literals and no hidden whitespace haza
 
 test("handbook TypeScript sources have no syntax diagnostics", () => {
   const files = [
-    "src/app/handbook-data-part-1.ts",
+    "src/app/handbook-data-part-1.ts",\n    "src/app/handbook-data-part-3.ts",\n    "src/app/handbook-data-part-5.ts",\n    "src/app/handbook-data.ts",
     "src/app/handbook-curriculum.ts",
     "src/app/handbook-hierarchy.ts",
   ];
