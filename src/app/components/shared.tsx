@@ -90,7 +90,7 @@ export function CodeBlock({ code, lang = "text" }: { code: string; lang?: string
 }
 
 // Simple markdown-ish renderer
-export function MarkdownView({ content, compact = false, extraCompactLists = false }: { content: string; compact?: boolean; extraCompactLists?: boolean }) {
+export function MarkdownView({ content, compact = false, extraCompactLists = false, highlightQuery, highlightMatchIndex }: { content: string; compact?: boolean; extraCompactLists?: boolean; highlightQuery?: string; highlightMatchIndex?: number | null }) {
   // AI responses and imported handbook content are untrusted. Escape them before
   // adding the small, controlled set of markup supported by this renderer.
   // Normalize spacing for every MarkdownView consumer, including the knowledge base
@@ -132,7 +132,18 @@ export function MarkdownView({ content, compact = false, extraCompactLists = fal
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
-  const contentWithTables = escapedContent.replace(
+  let highlightedContent = escapedContent;
+  if (highlightQuery?.trim()) {
+    const safeQuery = highlightQuery.trim().replace(/[-/\\^$*+?.()|[\]{}]/g, "\\  const contentWithTables = escapedContent.replace(");
+    const matcher = new RegExp(safeQuery, "giu");
+    let occurrence = 0;
+    highlightedContent = escapedContent.replace(matcher, (match) => {
+      const targetId = occurrence === highlightMatchIndex ? ' id="handbook-search-target"' : "";
+      occurrence += 1;
+      return '<mark' + targetId + ' class="rounded bg-amber-300 px-0.5 text-slate-950 dark:bg-amber-400">' + match + '</mark>';
+    });
+  }
+  const contentWithTables = highlightedContent.replace(
     /(?:^\|.*\|[ \t]*$\n?){2,}/gm,
     (block) => {
       const rows = block
