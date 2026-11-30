@@ -14,7 +14,7 @@ test("repository quality gates pass", () => {
 
 test("CI workflow does not require a missing npm lockfile", () => {
   const workflow = read(".github/workflows/verify.yml");
-  assert.match(workflow, /npm install --no-audit --no-fund/);
+  assert.match(workflow, /npm ci --no-audit --no-fund/);
   assert.doesNotMatch(workflow, /cache:\s*npm/);
 });
 

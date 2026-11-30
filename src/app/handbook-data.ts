@@ -1,4 +1,4 @@
-import { VISUAL_IMAGES_BY_TOPIC, VISUAL_UNIQUE_TOPICS } from "./handbook-visual-topics";
+import { VISUAL_UNIQUE_TOPICS } from "./handbook-visual-topics";
 import { API_REST_SOAP_CONTENT } from "./handbook-content-api";
 import {
   CURATED_CONTENT,
@@ -26,6 +26,7 @@ import { HANDBOOK_PART_6 } from "./handbook-data-part-6";
 import { HANDBOOK_PART_7 } from "./handbook-data-part-7";
 import { HANDBOOK_PART_8 } from "./handbook-data-part-8";
 import { HANDBOOK_PART_9 } from "./handbook-data-part-9";
+import { HANDBOOK_PART_10 } from "./handbook-data-part-10";
 
 const TITLE_OVERRIDES: Record<string, string> = {
   f6: "SDLC и STLC",
@@ -74,6 +75,7 @@ function normalizeHandbookContent(content: string): string {
   return content
     .replace(/[\u200B-\u200D\uFEFF]/g, "")
     .replace(/\u00A0/g, " ")
+    .replace(/[\u00AD\u034F\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
     .split("\n")
     .map((rawLine) => {
       const line = rawLine.replace(/\s+$/g, "");
@@ -85,15 +87,18 @@ function normalizeHandbookContent(content: string): string {
       }
       if (inCodeFence) return line;
 
+      // A standalone backslash is a Markdown hard-break marker, not content.
+      if (/^\\\s*$/.test(trimmed)) return "";
+
       if (/^#{4,6}\s+/.test(line)) return line.replace(/^#{4,6}\s+/, "### ");
       if (TABLE_SEPARATOR.test(line) || HORIZONTAL_RULE.test(line)) return "";
-      if (/^\s*\*\s+/.test(line)) return line.replace(/^\s*\*\s+/, "- ");
+      if (/^\s*[-*]\s+/.test(line)) return line.replace(/^\s*[-*]\s+/, "- ");
       if (/^\s*\d+\)\s+/.test(line)) return line.replace(/^(\s*\d+)\)\s+/, "$1. ");
 
-      return line;
+      return line.replace(/[ \t]{2,}/g, " ").trimEnd();
     })
     .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\n[ \t]*\n+/g, "\n")
     .trim();
 }
 
@@ -101,20 +106,29 @@ const CORE_TOPICS = [
   ...FOUNDATION_TOPICS,
   ...HANDBOOK_PART_1, ...HANDBOOK_PART_2, ...HANDBOOK_PART_3, ...HANDBOOK_PART_4,
   ...HANDBOOK_PART_5, ...HANDBOOK_PART_6, ...HANDBOOK_PART_7, ...HANDBOOK_PART_8,
-  ...HANDBOOK_PART_9,
+  ...HANDBOOK_PART_9, ...HANDBOOK_PART_10,
   ...VISUAL_UNIQUE_TOPICS,
 ];
 
 const ORDER_INDEX = new Map(CURRICULUM_ORDER.map((id, index) => [id, index]));
 
+function normalizeHandbookLabel(value: string): string {
+  return value
+    .replace(/[\u00AD\u034F\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
 export const HANDBOOK: HandbookTopic[] = CORE_TOPICS
   .filter((topic) => !MERGED_TOPIC_IDS.has(topic.id))
   .map((topic) => ({
     ...topic,
-    title: TITLE_OVERRIDES[topic.id] ?? topic.title,
+    title: normalizeHandbookLabel(TITLE_OVERRIDES[topic.id] ?? topic.title),
     content: normalizeHandbookContent(CONTENT_OVERRIDES[topic.id] ?? topic.content),
-    category: canonicalCategory(topic),
-    images: VISUAL_IMAGES_BY_TOPIC[topic.id] ?? topic.images,
+    category: normalizeHandbookLabel(canonicalCategory(topic)),
+    tags: topic.tags.map(normalizeHandbookLabel),
+    images: [],
   }))
   .sort((left, right) => {
     const leftOrder = ORDER_INDEX.get(left.id) ?? Number.MAX_SAFE_INTEGER;

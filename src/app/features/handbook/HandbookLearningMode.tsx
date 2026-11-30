@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, GraduationCap, List, PanelTop } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, GraduationCap, List, PanelTop, Search, X } from "lucide-react";
 import { MarkdownView } from "../../components/shared";
 import { useLocalStorage } from "../../hooks/use-local-storage";
 import { STORAGE_KEYS } from "../../core/constants";
@@ -9,6 +9,7 @@ import { LearningInfographic } from "./LearningInfographic";
 import { useApp } from "../../core/app-context";
 import { translate, getModuleTitle } from "../../core/i18n";
 import { getLearningLessonTitle } from "./handbook-learning";
+import { HighlightedText, normalizeSearchQuery, SearchMatches } from "../../components/handbook/SearchHighlights";
 
 interface LearningProgress {
   completedLessonIds: string[];
@@ -25,6 +26,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   );
   const [moduleIndex, setModuleIndex] = React.useState(0);
   const [activeIndex, setActiveIndex] = React.useState(0);
+  const [search, setSearch] = React.useState("");
   const lessonArticleRef = React.useRef<HTMLElement | null>(null);
 
   const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
@@ -39,6 +41,23 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const totalProgressPercent = allLessons.length
     ? Math.round((totalCompletedCount / allLessons.length) * 100)
     : 0;
+  const normalizedSearch = normalizeSearchQuery(search);
+  const searchResults = React.useMemo(() => {
+    const query = normalizedSearch.toLocaleLowerCase("ru");
+    if (!query) return [];
+
+    return HANDBOOK_LEARNING_MODULES.flatMap((searchModule, searchModuleIndex) => {
+      const moduleTitle = getModuleTitle(language, searchModule.id, searchModule.title);
+      return searchModule.lessons.flatMap((lesson, lessonIndex) => {
+        const lessonTitle = getLearningLessonTitle(lesson, language);
+        const lessonContent = getLearningLessonContent(lesson, language);
+        const searchableText = `${moduleTitle}\\n${lessonTitle}\\n${lessonContent}`.toLocaleLowerCase("ru");
+        return searchableText.includes(query)
+          ? [{ moduleIndex: searchModuleIndex, lessonIndex, moduleTitle, lessonTitle, lessonContent, lessonId: lesson.id }]
+          : [];
+      });
+    });
+  }, [normalizedSearch, language]);
 
   const scrollToLesson = () => {
     requestAnimationFrame(() => {
@@ -127,6 +146,75 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
           {translate(language, "learning.description")}
         </p>
       </div>
+
+      <section className="rounded-xl border border-border bg-card p-3 space-y-3" aria-label={language === "en" ? "Search lessons" : "Поиск по урокам"}>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={language === "en" ? "Search lessons and topics..." : "Поиск по урокам и темам..."}
+            aria-label={language === "en" ? "Search lessons and topics" : "Поиск по урокам и темам"}
+            className="w-full rounded-lg border border-border bg-input-background py-2 pl-9 pr-10 text-sm text-foreground outline-none focus:ring-2 focus:ring-primary"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label={language === "en" ? "Clear search" : "Очистить поиск"}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+        {normalizedSearch && (
+          <div className="space-y-2" aria-live="polite">
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>{language === "en" ? "Search results" : "Результаты поиска"}</span>
+              <span>{searchResults.length}</span>
+            </div>
+            {searchResults.length === 0 ? (
+              <p className="rounded-lg bg-muted/40 px-3 py-3 text-sm text-muted-foreground">
+                {language === "en" ? "Nothing found. Try another query." : "Ничего не найдено. Попробуйте изменить запрос."}
+              </p>
+            ) : (
+              <div className="max-h-80 space-y-2 overflow-y-auto">
+                {searchResults.map((result) => {
+                  const openResult = () => {
+                    setModuleIndex(result.moduleIndex);
+                    setActiveIndex(result.lessonIndex);
+                    setSearch("");
+                    scrollToLesson();
+                  };
+
+                  return (
+                    <div
+                      key={result.lessonId}
+                      role="button"
+                      tabIndex={0}
+                      onClick={openResult}
+                      onKeyDown={(event) => {
+                        if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
+                        event.preventDefault();
+                        openResult();
+                      }}
+                      className="cursor-pointer rounded-lg border border-border px-3 py-2 text-left transition-colors hover:border-primary/50 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <span className="block text-[11px] text-muted-foreground"><HighlightedText text={result.moduleTitle} query={normalizedSearch} /></span>
+                      <span className="mt-0.5 block text-sm font-medium text-foreground">
+                        <HighlightedText text={result.lessonTitle} query={normalizedSearch} />
+                      </span>
+                      <SearchMatches content={result.lessonContent} query={normalizedSearch} onSelect={() => openResult()} />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
 
       <nav
         aria-label={language === "en" ? "Module and lesson navigation" : "Навигация по модулям и темам"}

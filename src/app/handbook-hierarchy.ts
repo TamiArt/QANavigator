@@ -25,6 +25,7 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
     description: "Требования, модели разработки, SDLC/STLC, Agile и Shift-Left.",
     topicIds: [
       "fundamentals-development-models",
+      "fundamentals-logs",
       "f6",
       "f8",
       "f4",
@@ -58,6 +59,8 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
     topicIds: [
       "web1",
       "web4",
+      "web-net-basics",
+      "network-sniffer",
       "web3",
       "webtest1",
       "input1",
@@ -156,6 +159,14 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
     description: "Рабочая лексика, профессиональный жаргон и термины из повседневной жизни IT-команды.",
     topicIds: [
       "it-glossary",
+    ],
+  },
+  {
+    id: "14-estimation",
+    title: "14. Оценка и планирование",
+    description: "Оценка трудозатрат QA, декомпозиция задач и планирование тестирования.",
+    topicIds: [
+      "qa-estimation",
     ],
   },
 ];

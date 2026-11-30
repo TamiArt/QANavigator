@@ -147,9 +147,10 @@ test("Learning infographics keep the poster hierarchy and per-lesson identity", 
 
 test("IT glossary is available in both the knowledge base and Learning Mode", () => {
   const curriculum = fs.readFileSync("src/app/handbook-curriculum.ts", "utf8");
+  const glossary = fs.readFileSync("src/app/data/handbook/foundations/it-glossary.md", "utf8");
   const learning = fs.readFileSync("src/app/features/handbook/handbook-learning.ts", "utf8");
   for (const term of ["Шерить", "Аппка", "Апрув", "Гейзенбаг", "Флаки-тест", "CI/CD", "WIP-лимит", "Контейнеризация", "Фишинг", "Frontend Developer", "Системный аналитик", "Project Manager"]) {
-    assert.ok(curriculum.includes(term), `Glossary term missing: ${term}`);
+    assert.ok(glossary.includes(term), `Glossary term missing: ${term}`);
   }
   assert.match(curriculum, /id: "it-glossary"/);
   assert.match(curriculum, /"it-glossary",/);
@@ -207,3 +208,23 @@ test("Learning Mode navigation continues across module boundaries and preserves 
   assert.match(source, /<button\s+type="button"\s+onClick=\{markCompleted\}/);
 });
 
+test("Learning Mode searches all modules and lessons, highlights matches, and opens the selected lesson", () => {
+  const source = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
+  assert.match(source, /const \[search, setSearch\] = React\.useState\(""\)/);
+  assert.match(source, /HANDBOOK_LEARNING_MODULES\.flatMap/);
+  assert.match(source, /getLearningLessonContent\(lesson, language\)/);
+  assert.match(source, /searchableText\.includes\(query\)/);
+  assert.match(source, /<HighlightedText text=\{result\.lessonTitle\} query=\{normalizedSearch\} \/>/);
+  const searchMatchesStart = source.indexOf("<SearchMatches");
+  const searchMatchesEnd = source.indexOf("/>", searchMatchesStart);
+  assert.ok(searchMatchesStart !== -1 && searchMatchesEnd !== -1, "SearchMatches component must be rendered");
+  const searchMatchesTag = source.slice(searchMatchesStart, searchMatchesEnd);
+  assert.ok(searchMatchesTag.includes("content={result.lessonContent}"), "SearchMatches must receive lesson content");
+  assert.ok(searchMatchesTag.includes("query={normalizedSearch}"), "SearchMatches must receive the normalized search query");
+  assert.match(source, /setModuleIndex\(result\.moduleIndex\)/);
+  assert.match(source, /setActiveIndex\(result\.lessonIndex\)/);
+  assert.match(source, /setSearch\(""\)/);
+  assert.match(source, /aria-live="polite"/);
+  assert.match(source, /Очистить поиск/);
+  assert.match(source, /Ничего не найдено/);
+});
