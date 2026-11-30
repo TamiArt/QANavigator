@@ -215,7 +215,7 @@ test("Learning Mode searches all modules and lessons, highlights matches, and op
   assert.match(source, /getLearningLessonContent\(lesson, language\)/);
   assert.match(source, /searchableText\.includes\(query\)/);
   assert.match(source, /<HighlightedText text=\{result\.lessonTitle\} query=\{normalizedSearch\} \/>/);
-  assert.match(source, /<SearchMatches content=\{result\.lessonContent\} query=\{normalizedSearch\} \/>/);
+  assert.match(source, /<SearchMatches\\b(?=[^>]*\\bcontent=\\{result\\.lessonContent\\})(?=[^>]*\\bquery=\\{normalizedSearch\\})[^>]*\\/>/);
   assert.match(source, /setModuleIndex\(result\.moduleIndex\)/);
   assert.match(source, /setActiveIndex\(result\.lessonIndex\)/);
   assert.match(source, /setSearch\(""\)/);
