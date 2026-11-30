@@ -141,9 +141,11 @@ export function MarkdownView({ content, compact = false, extraCompactLists = fal
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
     const regexSpecialCharacters = "\\^$.*+?()[]{}|";
-    const safeQuery = Array.from(escapedQuery)
-      .map((character) => regexSpecialCharacters.includes(character) ? "\\" + character : character)
-      .join("");
+    const safeQuery = escapedQuery.split(/\s+/)
+      .map((token) => Array.from(token)
+        .map((character) => regexSpecialCharacters.includes(character) ? "\\" + character : character)
+        .join(""))
+      .join("\\s+");
     const matcher = new RegExp(safeQuery, "giu");
     let occurrence = 0;
     highlightedContent = escapedContent.replace(matcher, (match) => {
