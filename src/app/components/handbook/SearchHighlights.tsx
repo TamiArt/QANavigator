@@ -31,14 +31,22 @@ export function HighlightedText({ text, query }: { text: string; query: string }
   ))}</>;
 }
 
-export function SearchMatches({ content, query }: { content: string; query: string }) {
+export function SearchMatches({
+  content,
+  query,
+  onSelect,
+}: {
+  content: string;
+  query: string;
+  onSelect?: (matchIndex: number) => void;
+}) {
   const normalized = normalizeSearchQuery(query);
   if (!normalized) return null;
 
   const plainText = content
-    .replace(/```[\s\S]*?```/g, (block) => block.replace(/```\w*/g, " "))
-    .replace(/[#*`>|[\]]/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(new RegExp("\\x60{3}[\\\\s\\\\S]*?\\x60{3}", "g"), (value) => value.replace(/\\x60{3}\\w*/g, " "))
+    .replace(/[#*\\x60>|[\\]]/g, " ")
+    .replace(/\\s+/g, " ")
     .trim();
   const lowerText = plainText.toLocaleLowerCase("ru");
   const lowerQuery = normalized.toLocaleLowerCase("ru");
@@ -50,18 +58,29 @@ export function SearchMatches({ content, query }: { content: string; query: stri
   }
   if (!matches.length) return null;
 
-  const snippets = matches.map((position) => {
+  const snippets = matches.map((position, matchIndex) => {
     const start = Math.max(0, position - 85);
     const end = Math.min(plainText.length, position + normalized.length + 125);
-    return `${start ? "…" : ""}${plainText.slice(start, end)}${end < plainText.length ? "…" : ""}`;
+    return {
+      matchIndex,
+      snippet: (start ? "…" : "") + plainText.slice(start, end) + (end < plainText.length ? "…" : ""),
+    };
   });
 
   return (
     <div className="mt-2 space-y-1.5" aria-label="Совпадения в тексте темы">
-      {snippets.map((snippet, index) => (
-        <p key={`${index}-${snippet}`} className="rounded-lg border border-amber-300/50 bg-amber-50/60 px-3 py-2 text-xs leading-relaxed text-slate-700 dark:bg-amber-950/20 dark:text-slate-200">
+      {snippets.map(({ snippet, matchIndex }) => (
+        <button
+          key={matchIndex}
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect?.(matchIndex);
+          }}
+          className="block w-full rounded-lg border border-amber-300/50 bg-amber-50/60 px-3 py-2 text-left text-xs leading-relaxed text-slate-700 transition-colors hover:border-amber-400 hover:bg-amber-100 dark:bg-amber-950/20 dark:text-slate-200 dark:hover:bg-amber-950/40"
+        >
           <HighlightedText text={snippet} query={normalized} />
-        </p>
+        </button>
       ))}
     </div>
   );
