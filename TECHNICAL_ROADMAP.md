@@ -2293,7 +2293,7 @@ The module is based on the user-supplied Finverse Bank notes. Environment-specif
 - TypeScript хранит только метаданные тем и ссылки на Markdown. Существующие topic ID сохраняются без переименования.
 - Перенос относится только к Knowledge Base. Learning Mode, его учебные тексты, уроки, инфографика и прогресс не изменяются.
 - CI является обязательным контрольным уровнем: конфликтные маркеры, размер модулей, регрессионные тесты, TypeScript и production build. Любая ошибка блокирует успешный status check.
-- Husky/pre-commit выполняет только быструю проверку подготовленного diff. Он не заменяет и не дублирует полный CI.
+- Husky/pre-commit проверяет только хвостовые пробелы и табуляции в добавленных staged-строках. Проверка не дублирует CI-поиск Git-конфликтов, тесты, TypeScript или production build.
 - Успешный GitHub Actions check `verify` должен быть обязательным условием Pull Request в `main`. Само правило ветки настраивается в GitHub repository settings.
 
 ### Поэтапный план
@@ -2301,7 +2301,7 @@ The module is based on the user-supplied Finverse Bank notes. Environment-specif
 1. **Markdown migration:** перенести контент Knowledge Base из десяти `handbook-data-part-*.ts`, foundation/curated content, REST/SOAP override и уникальной визуальной темы в отдельные `.md`; оставить в TypeScript метаданные и импорты. Сохранить все ID.
 2. **Regression protection:** тестировать наличие Markdown-файлов, разрешение `?raw` импортов, непустой контент, отсутствие inline Markdown в TypeScript и уникальность ID. Перевести существующие content assertions на Markdown-файлы.
 3. **CI gate:** выполнять `npm ci` и `npm run verify`; job/status check имеет стабильное имя `verify`.
-4. **Local hook:** Husky запускает только `git diff --cached --check`; не запускать на commit весь тестовый набор, typecheck и build.
+4. **Local hook:** Husky проверяет только хвостовые пробелы и табуляции в добавленных staged-строках; не запускает проверки конфликтов, тесты, typecheck и build.
 5. **Repository ruleset:** включить обязательный check `verify` для PR в `main`, запретить прямой push, force-push и удаление защищённой ветки.
 6. **Acceptance:** дождаться полного успешного CI на текущем HEAD и убедиться, что поиск, навигация, фильтры, закладки и отображение Knowledge Base работают как раньше.
 
