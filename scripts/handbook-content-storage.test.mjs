@@ -65,7 +65,7 @@ test("Knowledge Base articles are stored in Markdown, not TypeScript template li
     }
   }
 
-  assert.equal(markdownImportCount, 79, "All Knowledge Base Markdown sources must be explicitly imported with ?raw");
+  assert.equal(markdownImportCount, 80, "All Knowledge Base Markdown sources must be explicitly imported with ?raw");
   assert.equal(topicIds.size, 72, "The Knowledge Base metadata catalogue must preserve its existing topics");
 });
 
