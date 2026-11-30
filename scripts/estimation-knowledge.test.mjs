@@ -3,9 +3,9 @@ import test from "node:test";
 import fs from "node:fs";
 
 test("QA estimation is available in the knowledge base under the requested title", () => {
-  const source = fs.readFileSync("src/app/handbook-data-part-10.ts", "utf8");
+  const metadata = fs.readFileSync("src/app/handbook-data-part-10.ts", "utf8");
+  const source = fs.readFileSync("src/app/data/handbook/topics/qa-estimation.md", "utf8");
   for (const term of [
-    'id: "qa-estimation"',
     "Оценка трудозатрат (эстимация) в тестировании",
     "На глаз (экспертная прикидка)",
     "Процент от разработки",
@@ -19,6 +19,8 @@ test("QA estimation is available in the knowledge base under the requested title
     "календарный срок",
     "повторные проверки",
   ]) assert.ok(source.includes(term), "Missing estimation concept: " + term);
+  assert.match(metadata, /id: "qa-estimation"/);
+  assert.match(metadata, /content: qaEstimationContent/);
 });
 
 test("QA estimation is not registered in learning mode", () => {

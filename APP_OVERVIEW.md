@@ -96,3 +96,8 @@ Knowledge Base и Learning Mode — разные разделы с разным�
 - Существующие ID тем сохранены. Новые дублирующие темы не создавались.
 
 Изменения поиска и нормализации ограничены Knowledge Base. Learning Mode, его уроки, инфографика и прогресс не менялись.
+
+
+### Хранение контента Knowledge Base
+
+Тексты статей Knowledge Base хранятся отдельно от TypeScript в `src/app/data/handbook/**/*.md` и подключаются через Vite `?raw`. Файлы `handbook-data-part-*.ts`, `handbook-curriculum.ts` и `handbook-visual-topics.ts` содержат метаданные, ID и ссылки на Markdown, а не большие шаблонные строки. Learning Mode остаётся отдельным набором данных и не затрагивается этой миграцией.

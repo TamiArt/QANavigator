@@ -28,6 +28,8 @@ npm install
 npm run dev
 ```
 
+Правила контента Базы знаний, локальных hooks и обязательных CI-проверок: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Основная проверка проекта:
 
 ```bash

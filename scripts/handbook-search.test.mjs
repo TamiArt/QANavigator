@@ -6,8 +6,8 @@ const searchSource = fs.readFileSync("src/app/components/handbook/SearchHighligh
 const handbookSource = fs.readFileSync("src/app/features/handbook/HandbookModule.tsx", "utf8");
 const markdownSource = fs.readFileSync("src/app/components/shared.tsx", "utf8");
 const learningSource = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
-const networkSource = fs.readFileSync("src/app/handbook-data-part-3.ts", "utf8");
-const storageSource = fs.readFileSync("src/app/handbook-data-part-5.ts", "utf8");
+const networkSource = fs.readFileSync("src/app/data/handbook/topics/web-net-basics.md", "utf8");
+const storageSource = fs.readFileSync("src/app/data/handbook/topics/webtest4.md", "utf8");
 const dataSource = fs.readFileSync("src/app/handbook-data.ts", "utf8");
 
 test("knowledge base search results are actionable buttons", () => {

@@ -147,9 +147,10 @@ test("Learning infographics keep the poster hierarchy and per-lesson identity", 
 
 test("IT glossary is available in both the knowledge base and Learning Mode", () => {
   const curriculum = fs.readFileSync("src/app/handbook-curriculum.ts", "utf8");
+  const glossary = fs.readFileSync("src/app/data/handbook/foundations/it-glossary.md", "utf8");
   const learning = fs.readFileSync("src/app/features/handbook/handbook-learning.ts", "utf8");
   for (const term of ["Шерить", "Аппка", "Апрув", "Гейзенбаг", "Флаки-тест", "CI/CD", "WIP-лимит", "Контейнеризация", "Фишинг", "Frontend Developer", "Системный аналитик", "Project Manager"]) {
-    assert.ok(curriculum.includes(term), `Glossary term missing: ${term}`);
+    assert.ok(glossary.includes(term), `Glossary term missing: ${term}`);
   }
   assert.match(curriculum, /id: "it-glossary"/);
   assert.match(curriculum, /"it-glossary",/);
