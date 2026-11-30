@@ -25,6 +25,7 @@ export const HANDBOOK_SECTIONS: HandbookSection[] = [
     description: "Требования, модели разработки, SDLC/STLC, Agile и Shift-Left.",
     topicIds: [
       "fundamentals-development-models",
+      "fundamentals-logs",
       "f6",
       "f8",
       "f4",
