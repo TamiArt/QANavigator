@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import test from "node:test";
+
+const searchSource = fs.readFileSync("src/app/components/handbook/SearchHighlights.tsx", "utf8");
+const handbookSource = fs.readFileSync("src/app/features/handbook/HandbookModule.tsx", "utf8");
+const markdownSource = fs.readFileSync("src/app/components/shared.tsx", "utf8");
+const learningSource = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
+const networkSource = fs.readFileSync("src/app/handbook-data-part-3.ts", "utf8");
+const storageSource = fs.readFileSync("src/app/handbook-data-part-5.ts", "utf8");
+const dataSource = fs.readFileSync("src/app/handbook-data.ts", "utf8");
+
+test("knowledge base search results are actionable buttons", () => {
+  assert.match(searchSource, /onSelect\?: \(matchIndex: number\) => void/);
+  assert.match(searchSource, /<button[\s\S]*?onSelect\?\.\(matchIndex\)/);
+  assert.match(handbookSource, /onSelect=\{\(matchIndex\) => \{ setExpandedId\(topic\.id\); setActiveSearchMatch\(matchIndex\); \}\}/);
+});
+
+test("selected search result opens the topic and scrolls to its highlighted occurrence", () => {
+  assert.match(handbookSource, /setExpandedId\(topic\.id\)/);
+  assert.match(handbookSource, /setActiveSearchMatch\(matchIndex\)/);
+  assert.match(handbookSource, /scrollIntoView\(\{ behavior: "smooth", block: "center" \}\)/);
+  assert.match(markdownSource, /highlightMatchIndex\?: number \| null/);
+  assert.match(markdownSource, /id="handbook-search-target"/);
+  assert.match(handbookSource, /highlightMatchIndex=\{activeSearchMatch\}/);
+});
+
+test("search navigation changes only the Knowledge Base, not Learning Mode", () => {
+  assert.doesNotMatch(learningSource, /handbook-search-target|highlightMatchIndex|onSelect=\{\(matchIndex\)/);
+});
+
+test("network fundamentals include URL parts, IPv4 conversion, IPv6 and DNS", () => {
+  for (const phrase of ["Uniform Resource Locator", "Порт", "Query-параметры", "Фрагмент", "IPv4", "IPv6", "11000000", "DNS-резолвер", "TTL", "MAC-адрес"]) {
+    assert.ok(networkSource.includes(phrase), "missing network topic detail: " + phrase);
+  }
+});
+
+test("cookie topic covers lifecycle, tracking and browser restrictions", () => {
+  for (const phrase of ["Сессионные", "Persistent Cookie", "clickid", "third-party cookies", "блокируются", "согласия на аналитику"]) {
+    assert.ok(storageSource.includes(phrase), "missing cookie topic detail: " + phrase);
+  }
+});
+
+test("knowledge base normalization removes hidden characters and repeated spacing", () => {
+  assert.match(dataSource, /\\u00AD/);
+  assert.match(dataSource, /\\u00A0/);
+  assert.match(dataSource, /\\[ \\t\\]\{2,\}/);
+  assert.match(dataSource, /tags: topic\\.tags\\.map\\(normalizeHandbookLabel\\)/);
+});
