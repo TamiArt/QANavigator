@@ -13,8 +13,9 @@ test("Module 6 contains structured API-adjacent lessons without repeating the Mo
     "Асинхронная обработка и брокеры сообщений",
     "Другие способы взаимодействия API: GraphQL, gRPC и WebSocket",
     "Тестирование API: инструменты, ложный 200 OK и заглушки",
+    "Kibana и Kubernetes: поиск логов и диагностика ошибок",
   ];
-  assert.equal((source.match(/id: "m6-\d{2}"/g) ?? []).length, 8);
+  assert.equal((source.match(/id: "m6-\d{2}"/g) ?? []).length, 9);
   const positions = expected.map((title) => {
     const position = source.indexOf('title: "' + title + '"');
     assert.notEqual(position, -1, "Missing lesson: " + title);
@@ -30,7 +31,7 @@ test("Module 6 is registered in Learning Mode and has a visual summary for every
   const visuals = fs.readFileSync("src/app/features/handbook/LearningInfographic.tsx", "utf8");
   assert.match(registry, /import \{ HANDBOOK_LEARNING_MODULE_6_LESSONS \} from "\.\/handbook-learning-module6"/);
   assert.match(registry, /id: "module-6-api"[\s\S]*?title: "Модуль 6 — Работа с API"[\s\S]*?lessons: HANDBOOK_LEARNING_MODULE_6_LESSONS/);
-  for (let index = 1; index <= 8; index += 1) {
+  for (let index = 1; index <= 9; index += 1) {
     const id = "m6-" + String(index).padStart(2, "0");
     assert.ok(visuals.includes('"' + id + '": V('), "Missing infographic model for " + id);
   }
