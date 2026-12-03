@@ -322,7 +322,7 @@ REST — не единственный способ взаимодействия
     id: "m6-09",
     title: "Kibana и Kubernetes: поиск логов и диагностика ошибок",
     topicIds: [],
-    # Kibana и Kubernetes: поиск логов и диагностика ошибок
+    content: `# Kibana и Kubernetes: поиск логов и диагностика ошибок
 
 ## 1. Что такое Kibana
 
