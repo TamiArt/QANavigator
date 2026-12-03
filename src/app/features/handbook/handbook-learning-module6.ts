@@ -320,7 +320,7 @@ REST — не единственный способ взаимодействия
   },
   {
     id: "m6-09",
-    title: "Kibana и Kubernetes: конвейер логов, Trace ID и диагностика",
+    title: "Kibana и Kubernetes: поиск логов и диагностика ошибок",
     topicIds: [],
     content: `# Kibana и Kubernetes: конвейер логов, Trace ID и диагностика
 
