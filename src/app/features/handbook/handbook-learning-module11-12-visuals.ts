@@ -74,10 +74,10 @@ export const MODULE_12_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Терминал", text: "Запуск тестов и диагностических команд." },
     { title: "Git", text: "Контроль ветки, diff и незакоммиченных изменений." },
   ]),
-  "m12-03": V("flow", ["Codespaces", "Copilot Free", "Instructions", "Agent", "Review"], ClipboardList, "mint", [
-    { title: "Среда", text: "Открой репозиторий в Codespaces и создай feature-ветку." },
-    { title: "Инструкции", text: "Задай правила проекта в .github/copilot-instructions.md." },
-    { title: "Проверка", text: "Попроси агента изучить проект, создай тест и проверь diff и CI." },
+  "m12-03": V("flow", ["Codespaces", "Hermes Agent", "Local model", "AGENTS.md", "Review"], ClipboardList, "mint", [
+    { title: "Среда", text: "Открой репозиторий в Codespaces или локальном WSL2 и создай feature-ветку." },
+    { title: "Агент", text: "Hermes может работать с локальной моделью без API-ключа и оплаты провайдеру." },
+    { title: "Контроль", text: "AGENTS.md, подтверждение команд, diff review и независимый CI." },
   ]),
   "m12-04": V("flow", ["Requirement", "Cases", "Code", "Run", "Review"], Workflow, "blue", [
     { title: "Тест-дизайн", text: "Позитивные, негативные и граничные сценарии." },
@@ -89,10 +89,10 @@ export const MODULE_12_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Playwright", text: "Browser contexts, auto-waiting, API, trace и HTML report." },
     { title: "Поддержка", text: "Устойчивые селекторы и независимые тесты." },
   ]),
-  "m12-06": V("flow", ["Checkout", "Install", "Test", "Publish", "Notify"], Workflow, "mint", [
-    { title: "Jenkins", text: "Оркестратор, который выполняет pipeline на controller/agent." },
-    { title: "Stages", text: "Checkout, подготовка, тесты и публикация результатов." },
-    { title: "QA", text: "Проверяет commit, окружение, команды и артефакты." },
+  "m12-06": V("flow", ["GitHub Actions", "Workflow", "Runner", "Tests", "Artifacts"], Workflow, "mint", [
+    { title: "GitHub Actions", text: "Workflow в .github/workflows запускается по push, pull request или вручную." },
+    { title: "Jenkins", text: "Альтернативный CI-сервер с pipeline на controller и agent." },
+    { title: "QA", text: "Тесты хранятся в Git, отчёты — в artifacts, результат проверяется по commit." },
   ]),
   "m12-07": V("layers", ["JUnit XML", "Allure", "HTML", "Trace", "Artifacts"], FileText, "blue", [
     { title: "Результаты", text: "Статусы, длительность, ошибки и история." },
