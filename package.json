@@ -35,6 +35,7 @@
     "test:module6-learning": "node --test scripts/module6-learning.test.mjs",
     "test:workspaces": "node --test scripts/workspaces.test.mjs",
     "test:module10-learning": "node --test scripts/module10-learning.test.mjs",
+    "test:modules11-12-learning": "node --test scripts/modules11-12-learning.test.mjs",
     "test:estimation-knowledge": "node --test scripts/estimation-knowledge.test.mjs",
     "test:handbook-search": "node --test scripts/handbook-search.test.mjs",
     "test:handbook-content": "node --test scripts/handbook-content-storage.test.mjs",
