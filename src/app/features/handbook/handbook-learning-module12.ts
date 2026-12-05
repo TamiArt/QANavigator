@@ -412,7 +412,7 @@ test('shows validation for an invalid password', async ({ page }) => {
   },
   {
     id: "m12-06",
-    title: "Jenkins: запуск автотестов через CI pipeline",
+    title: "GitHub Actions и Jenkins: запуск автотестов в CI",
     topicIds: [],
     content: String.raw`# Jenkins и pipeline автотестов
 
@@ -467,6 +467,147 @@ pipeline {
 - Действительно ли выполнились тесты, а не только checkout.
 - Сохранились ли отчёты даже при падении.
 - Разделены ли ошибки теста, приложения и инфраструктуры.
+
+## GitHub Actions: храним тесты в Git и запускаем автоматически
+
+GitHub Actions — CI/CD-сервис GitHub. Workflow описывается YAML-файлом и хранится прямо в репозитории в каталоге `.github/workflows/`. Он запускается по событиям (например, pull request или push), вручную или по расписанию. Каждый job выполняется на runner — временной виртуальной машине или self-hosted runner.
+
+### Где хранить тесты и результаты
+
+**В Git хранятся исходники тестов и всё необходимое для их воспроизводимости:**
+- `tests/e2e/`, `tests/api/`, `tests/unit/` — тестовый код (путь зависит от проекта);
+- fixtures, page objects, helpers и безопасные тестовые данные;
+- `package.json` и lock-файл зависимостей;
+- `playwright.config.ts` или конфигурация другого фреймворка;
+- workflow в `.github/workflows/`.
+
+**Не коммить результаты каждого прогона**: HTML-отчёты, скриншоты, видео, trace и временные логи обычно сохраняют как GitHub Actions artifacts. Это файлы конкретного запуска, которые можно скачать на странице run. Задай срок хранения артефактов, чтобы не расходовать хранилище бесконечно. Не помещай в artifacts токены, пароли, персональные данные или production-дампы.
+
+### Пример структуры Playwright-проекта
+
+~~~text
+my-project/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── tests/
+│   └── e2e/
+│       └── login.spec.ts
+├── playwright.config.ts
+├── package.json
+├── package-lock.json
+└── .gitignore
+~~~
+
+В `.gitignore` обычно добавляют:
+
+~~~gitignore
+playwright-report/
+test-results/
+playwright/.cache/
+~~~
+
+Тесты и конфигурацию коммить, временные результаты — нет. Для воспроизводимости фиксируй зависимости lock-файлом.
+
+### Пример workflow: запуск Playwright на pull request
+
+Создай файл `.github/workflows/playwright.yml`:
+
+~~~yaml
+name: Playwright E2E
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: npx playwright test
+
+      - name: Upload test report and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+~~~
+
+Это шаблон для Node.js + Playwright, а не готовая универсальная конфигурация. Перед использованием проверь:
+- что в проекте есть `package-lock.json` и команда `npx playwright test` действительно подходит;
+- что `playwright.config.ts` настроен на HTML-отчёт (например, reporter `html` с `open: 'never'`);
+- что тесты запускаются против тестового URL и тестовой БД, а не production;
+- что нужные браузеры, переменные окружения и сервисы доступны runner;
+- что путь к отчёту и trace совпадает с настройками проекта.
+
+Если приложение должно быть запущено перед тестами, добавь отдельный шаг старта приложения или service container и дождись готовности health-check. Не заменяй проверку готовности фиксированным длинным sleep.
+
+### Как запустить и посмотреть результат
+
+1. Добавь тесты, конфигурацию и workflow в feature-ветку.
+2. Выполни локально те же команды: `npm ci`, `npx playwright install chromium`, `npx playwright test`.
+3. Проверь `git diff`, затем commit и push.
+4. Создай pull request в `main`. Workflow автоматически появится в **Actions** и запустится.
+5. Открой репозиторий → **Actions** → нужный запуск → job `e2e`. Смотри шаги и логи.
+6. Внизу запуска скачай artifact `playwright-results`: там HTML-отчёт, trace и другие настроенные файлы.
+7. После исправления создай новый commit — CI запустится повторно. Для ручного запуска используй **Actions → Playwright E2E → Run workflow**.
+
+### Переменные и секреты
+
+- Несекретные настройки, например тестовый URL, можно хранить в **Repository variables**.
+- Пароли и токены — только в **Actions secrets** или secrets защищённого Environment.
+- В workflow обращайся к ним через контекст `secrets`, не выводи значения в лог и не сохраняй их в artifacts.
+- Для обычного запуска тестов выставляй минимальные права, например `contents: read`. Не выдавай `write-all` без необходимости.
+- Для pull request из fork секреты обычно недоступны — тесты должны уметь запускаться без привилегированных секретов или использовать безопасное тестовое окружение.
+- Не используй `pull_request_target` для запуска непроверенного кода PR с секретами или повышенными правами.
+
+### Сколько это стоит
+
+GitHub Actions бесплатен для стандартных GitHub-hosted runners в публичных репозиториях и для self-hosted runners. Для приватных репозиториев действуют включённые в тариф минуты и хранилище; сверх лимита возможна оплата. Проверяй **Settings → Billing → Usage** и не запускай тяжёлый полный регресс на каждый push без необходимости.
+
+## Как связать GitHub Actions с ИИ-агентом
+
+Распределяй роли:
+1. **Hermes Agent / Copilot / другой агент** анализирует требования и помогает создать или обновить тест в feature-ветке.
+2. **Git** хранит исходный тест и историю изменений.
+3. **GitHub Actions** независимо запускает команду тестового фреймворка на runner.
+4. **Artifacts и логи** сохраняют доказательства прогона.
+5. **QA** проверяет assertions, diff, окружение и результат, а не принимает ответ агента на веру.
+
+Не запускай полноценного агента с правом записи в репозиторий внутри CI только ради того, чтобы проверить тесты. Сначала пусть агент подготовит изменения локально; CI должен выполнять предсказуемые команды и проверять результат.
 
 ## Jenkins terms
 - **Controller** — управляет заданиями и агентами.
