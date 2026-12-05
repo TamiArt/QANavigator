@@ -68,7 +68,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "permissions", "prompt injection", "traceId"]) {
+  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "prompt injection", "traceId"]) {
     assert.ok(source.includes(term), `Missing AI-agent topic: ${term}`);
   }
 });
