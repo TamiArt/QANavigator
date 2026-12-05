@@ -33,6 +33,8 @@ test("Performance testing module teaches core concepts through eight ordered les
     "Запуск теста: ramp-up, thresholds и контроль во время прогона",
     "Поиск узких мест: мониторинг, логи и трассировка",
     "Анализ результатов и отчёт по нагрузочному тесту",
+    "Web performance: Core Web Vitals, RUM и synthetic monitoring",
+    "Нагрузочное тестирование в CI/CD и cloud-native системах",
   ];
   assert.equal((source.match(/id: "m11-\d{2}"/g) ?? []).length, 8);
   let previous = -1;
@@ -41,7 +43,7 @@ test("Performance testing module teaches core concepts through eight ordered les
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["p95", "p99", "RPS", "Throughput", "Ramp-up", "Soak", "Spike", "k6", "JMeter", "SLO", "traceId", "error rate", "стоп-критерии"]) {
+  for (const term of ["p95", "p99", "RPS", "Throughput", "Ramp-up", "Soak", "Spike", "k6", "JMeter", "SLO", "traceId", "error rate", "стоп-критерии", "LCP", "INP", "CLS", "RUM", "autoscaling", "Kubernetes"]) {
     assert.ok(source.includes(term), `Missing performance topic: ${term}`);
   }
 });
@@ -79,7 +81,7 @@ test("Every new lesson has a dedicated infographic and visual maps are registere
   assert.match(renderer, /MODULE_11_LESSON_VISUALS, MODULE_12_LESSON_VISUALS/);
   assert.match(renderer, /\.\.\.MODULE_11_LESSON_VISUALS/);
   assert.match(renderer, /\.\.\.MODULE_12_LESSON_VISUALS/);
-  for (let i = 1; i <= 8; i += 1) assert.ok(visuals.includes(`"m11-${String(i).padStart(2, "0")}": V(`));
+  for (let i = 1; i <= 10; i += 1) assert.ok(visuals.includes(`"m11-${String(i).padStart(2, "0")}": V(`));
   for (let i = 1; i <= 11; i += 1) assert.ok(visuals.includes(`"m12-${String(i).padStart(2, "0")}": V(`));
 });
 
