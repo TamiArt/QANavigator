@@ -9,6 +9,8 @@ import { HANDBOOK_LEARNING_MODULE_7_LESSONS } from "./handbook-learning-module7"
 import { HANDBOOK_LEARNING_MODULE_8_LESSONS } from "./handbook-learning-module8";
 import { HANDBOOK_LEARNING_MODULE_9_LESSONS } from "./handbook-learning-module9";
 import { HANDBOOK_LEARNING_MODULE_10_LESSONS } from "./handbook-learning-module10";
+import { HANDBOOK_LEARNING_MODULE_11_LESSONS } from "./handbook-learning-module11";
+import { HANDBOOK_LEARNING_MODULE_12_LESSONS } from "./handbook-learning-module12";
 
 
 export interface LearningLesson {
@@ -393,6 +395,16 @@ export const HANDBOOK_LEARNING_MODULES: readonly LearningModule[] = [
     id: "module-10-git-github-bash",
     title: "Модуль 10 — Git, GitHub и Bash для QA",
     lessons: HANDBOOK_LEARNING_MODULE_10_LESSONS,
+  },
+  {
+    id: "module-11-performance-testing",
+    title: "Модуль 11 — Нагрузочное тестирование",
+    lessons: HANDBOOK_LEARNING_MODULE_11_LESSONS,
+  },
+  {
+    id: "module-12-ai-agents-automation",
+    title: "Модуль 12 — Автотесты с ИИ-агентами",
+    lessons: HANDBOOK_LEARNING_MODULE_12_LESSONS,
   },
 ];
 
