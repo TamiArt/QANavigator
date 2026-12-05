@@ -64,20 +64,20 @@ export const MODULE_11_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
 };
 
 export const MODULE_12_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
-  "m12-01": V("network", ["QA", "Agent", "Tools", "Evidence", "Decision"], Bot, "lavender", [
-    { title: "Агент", text: "Планирует и выполняет шаги с помощью доступных инструментов." },
-    { title: "QA", text: "Задаёт ожидаемое поведение и проверяет результат." },
-    { title: "Доказательства", text: "Diff, тесты, отчёт и воспроизводимые результаты." },
+  "m12-01": V("compare", ["IDE / Git", "Framework", "Cloud", "Specialized"], Bot, "lavender", [
+    { title: "IDE и репозиторий", text: "Агент создаёт обычные тесты в вашем Git-проекте." },
+    { title: "Фреймворки", text: "Playwright и Cypress добавляют AI-возможности в знакомый стек." },
+    { title: "Платформы и спецагенты", text: "Облачные платформы, визуальные и API-проверки решают узкие задачи." },
   ]),
   "m12-02": V("layers", ["Explorer", "Editor", "Terminal", "Debug", "Git"], Code2, "blue", [
     { title: "IDE", text: "Код, структура проекта, отладка и интеграции." },
     { title: "Терминал", text: "Запуск тестов и диагностических команд." },
     { title: "Git", text: "Контроль ветки, diff и незакоммиченных изменений." },
   ]),
-  "m12-03": V("flow", ["Goal", "Context", "Constraints", "Plan", "DoD"], ClipboardList, "mint", [
-    { title: "Контекст", text: "Требования, стек, похожие примеры и структура проекта." },
-    { title: "Ограничения", text: "Разрешённые файлы, действия и запреты." },
-    { title: "Готовность", text: "Проверяемые критерии и отчёт о результате." },
+  "m12-03": V("flow", ["Codespaces", "Copilot Free", "Instructions", "Agent", "Review"], ClipboardList, "mint", [
+    { title: "Среда", text: "Открой репозиторий в Codespaces и создай feature-ветку." },
+    { title: "Инструкции", text: "Задай правила проекта в .github/copilot-instructions.md." },
+    { title: "Проверка", text: "Попроси агента изучить проект, создай тест и проверь diff и CI." },
   ]),
   "m12-04": V("flow", ["Requirement", "Cases", "Code", "Run", "Review"], Workflow, "blue", [
     { title: "Тест-дизайн", text: "Позитивные, негативные и граничные сценарии." },
