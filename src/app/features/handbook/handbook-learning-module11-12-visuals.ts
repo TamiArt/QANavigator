@@ -1,4 +1,4 @@
-import { Gauge, Activity, ChartNoAxesCombined, Database, Network, Timer, ShieldCheck, Bot, BrainCircuit, Workflow, Code2, Terminal, GitPullRequest, FileText, Plug, Search, LockKeyhole } from "lucide-react";
+import { Gauge, Activity, Network, Timer, ShieldCheck, Bot, BrainCircuit, Workflow, Code2, Terminal, GitPullRequest, FileText, Plug, LockKeyhole } from "lucide-react";
 import type { LessonVisual } from "./handbook-learning-visual-types";
 
 const V = (
@@ -21,7 +21,7 @@ export const MODULE_11_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Stress / Spike", text: "Пределы системы и реакция на резкий пик." },
     { title: "Soak / Capacity", text: "Длительная стабильность и устойчивая ёмкость." },
   ]),
-  "m11-03": V("layers", ["Latency", "p95 / p99", "RPS", "Errors", "SLO"], ChartNoAxesCombined, "mint", [
+  "m11-03": V("layers", ["Latency", "p95 / p99", "RPS", "Errors", "SLO"], Activity, "mint", [
     { title: "Скорость", text: "p50, p90, p95 и p99 показывают распределение времени ответа." },
     { title: "Пропускная способность", text: "RPS и throughput показывают объём обработки." },
     { title: "Надёжность", text: "Error rate и SLO задают границы приемлемого поведения." },
