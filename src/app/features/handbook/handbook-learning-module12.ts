@@ -307,7 +307,7 @@ Copilot Free — самый прямой вариант для Codespaces. Бе�
 - Agent mode: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
 - Бесплатные лимиты Codespaces: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 - Repository instructions: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide
-- Copilot plans: https://github.com/features/copilot/plans\`,
+- Copilot plans: https://github.com/features/copilot/plans`,
   },
   {
     id: "m12-04",
