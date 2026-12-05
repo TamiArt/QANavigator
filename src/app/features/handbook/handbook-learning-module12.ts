@@ -667,7 +667,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  group: playwright-\${{ github.workflow }}-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
