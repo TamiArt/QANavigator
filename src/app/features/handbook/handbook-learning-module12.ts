@@ -103,7 +103,7 @@ export const HANDBOOK_LEARNING_MODULE_12_LESSONS: readonly LearningLesson[] = [
   },
   {
     id: "m12-03",
-    title: "Создание своего ИИ-агента с нуля в GitHub Codespaces",
+    title: "Создание своего ИИ-агента: GitHub Codespaces и Hermes Agent",
     topicIds: [],
     content: String.raw`# Создаём своего ИИ-агента для QA в GitHub Codespaces
 
