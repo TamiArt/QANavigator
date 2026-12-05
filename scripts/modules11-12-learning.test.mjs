@@ -53,7 +53,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
   const titles = [
     "Виды ИИ-агентов для QA: IDE, фреймворки, платформы и специнструменты",
     "IDE для QA: проект, терминал, Git и отладка",
-    "Создание своего ИИ-агента с нуля в GitHub Codespaces",
+    "Создание своего ИИ-агента: GitHub Codespaces и Hermes Agent",
     "Создание автотестов с агентом: от требования до проверенного теста",
     "Автотестовый фреймворк: Playwright, структура и поддержка",
     "GitHub Actions и Jenkins: запуск автотестов в CI",
