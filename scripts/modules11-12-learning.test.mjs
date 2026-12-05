@@ -56,7 +56,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
     "Создание своего ИИ-агента с нуля в GitHub Codespaces",
     "Создание автотестов с агентом: от требования до проверенного теста",
     "Автотестовый фреймворк: Playwright, структура и поддержка",
-    "Jenkins: запуск автотестов через CI pipeline",
+    "GitHub Actions и Jenkins: запуск автотестов в CI",
     "Отчёты автотестов: JUnit, Allure, trace и анализ падений",
     "Harness engineering: надёжная рабочая среда для ИИ-агента",
     "MCP: подключение агента к инструментам и данным",
@@ -70,7 +70,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "prompt injection", "traceId", "GitHub Codespaces", "Copilot Free", ".github/copilot-instructions.md", "120 core-hours", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "Gemini Code Assist"]) {
+  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "prompt injection", "traceId", "GitHub Codespaces", "Copilot Free", ".github/copilot-instructions.md", "120 core-hours", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "Gemini Code Assist", "GitHub Actions", ".github/workflows/playwright.yml", "pull_request", "workflow_dispatch", "playwright-results", "retention-days", "AGENTS.md", "Hermes Agent", "NousResearch", "Local Models", "llama.cpp", "approvals.mode", "WSL2", "MIT License"]) {
     assert.ok(source.includes(term), `Missing AI-agent topic: ${term}`);
   }
 });
