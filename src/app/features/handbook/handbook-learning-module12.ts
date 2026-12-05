@@ -169,7 +169,7 @@ Playwright поддерживает браузерные тесты Chromium, Fi
 
 Пример:
 
-```typescript
+~~~typescript
 import { test, expect } from '@playwright/test';
 
 test('shows validation for an invalid password', async ({ page }) => {
@@ -180,7 +180,7 @@ test('shows validation for an invalid password', async ({ page }) => {
 
   await expect(page.getByRole('alert')).toContainText('Invalid credentials');
 });
-```
+~~~
 
 Селекторы и текст здесь примерные: используй реальные accessible labels и контракт приложения.
 
@@ -219,7 +219,7 @@ test('shows validation for an invalid password', async ({ page }) => {
 
 ## Пример Jenkinsfile для Playwright
 
-```groovy
+~~~groovy
 pipeline {
   agent any
   stages {
@@ -246,7 +246,7 @@ pipeline {
     }
   }
 }
-```
+~~~
 
 Это учебный шаблон. Реальный pipeline должен соответствовать агенту Jenkins, ОС, контейнеру, credentials policy и структуре проекта. Не публикуй секреты в Jenkinsfile или логах.
 
