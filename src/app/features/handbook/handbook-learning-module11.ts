@@ -174,7 +174,7 @@ VU и RPS — не одно и то же. Один пользователь мо
 
 Пример простого API-теста:
 
-```javascript
+~~~javascript
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
@@ -194,7 +194,7 @@ export default function () {
   });
   sleep(1);
 }
-```
+~~~
 
 Адрес example.com — заглушка. Перед запуском замени его на разрешённый тестовый endpoint.
 
