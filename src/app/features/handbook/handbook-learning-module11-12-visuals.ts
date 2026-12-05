@@ -46,6 +46,16 @@ export const MODULE_11_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Наблюдаемость", text: "Метрики, логи и distributed traces по traceId." },
     { title: "Причина", text: "Подтверждённое узкое место, а не предположение по одному графику." },
   ]),
+  "m11-09": V("layers", ["LCP", "INP", "CLS", "RUM", "Lab"], Gauge, "mint", [
+    { title: "Core Web Vitals", text: "LCP, INP и CLS оценивают загрузку, отзывчивость и визуальную стабильность." },
+    { title: "Измерения", text: "Synthetic воспроизводит сценарий; RUM показывает опыт реальных пользователей." },
+    { title: "QA", text: "Проверяй mobile/desktop, сеть, cache и регрессии после релиза." },
+  ]),
+  "m11-10": V("flow", ["Pipeline", "Smoke", "Baseline", "Threshold", "Report"], Workflow, "blue", [
+    { title: "CI/CD", text: "Короткие performance gates и регулярные baseline-прогоны." },
+    { title: "Cloud-native", text: "Autoscaling, container limits, cold starts, queues и rate limits." },
+    { title: "Валидность", text: "Проверяй генераторы, окружение, параллельные прогоны и стоимость." },
+  ]),
   "m11-08": V("checklist", ["Setup", "Profile", "Metrics", "Findings", "Report"], FileText, "lavender", [
     { title: "Воспроизводимость", text: "Сохранить конфигурацию, версии, данные и сценарий." },
     { title: "Доказательства", text: "Графики, сырые результаты, логи и trace IDs." },
