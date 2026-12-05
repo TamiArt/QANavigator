@@ -22,7 +22,7 @@ test("Modules 11 and 12 are registered after Module 10 in Learning Mode", () => 
   assert.ok(registry.indexOf('id: "module-11-performance-testing"') < registry.indexOf('id: "module-12-ai-agents-automation"'));
 });
 
-test("Performance testing module teaches core concepts through eight ordered lessons", () => {
+test("Performance testing module teaches core concepts through ten ordered lessons", () => {
   const source = fs.readFileSync(performancePath, "utf8");
   const titles = [
     "Что такое нагрузочное тестирование и зачем оно QA",
@@ -36,14 +36,14 @@ test("Performance testing module teaches core concepts through eight ordered les
     "Web performance: Core Web Vitals, RUM и synthetic monitoring",
     "Нагрузочное тестирование в CI/CD и cloud-native системах",
   ];
-  assert.equal((source.match(/id: "m11-\d{2}"/g) ?? []).length, 8);
+  assert.equal((source.match(/id: "m11-\d{2}"/g) ?? []).length, 10);
   let previous = -1;
   for (const title of titles) {
     const position = source.indexOf(`title: "${title}"`);
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["p95", "p99", "RPS", "Throughput", "Ramp-up", "Soak", "Spike", "k6", "JMeter", "SLO", "traceId", "error rate", "стоп-критерии", "LCP", "INP", "CLS", "RUM", "autoscaling", "Kubernetes"]) {
+  for (const term of ["p95", "p99", "RPS", "Throughput", "Ramp-up", "Soak", "Spike", "k6", "JMeter", "SLO", "traceId", "error rate", "стоп-критерии", "LCP", "INP", "CLS", "RUM", "Autoscaling", "Kubernetes"]) {
     assert.ok(source.includes(term), `Missing performance topic: ${term}`);
   }
 });
