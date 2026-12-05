@@ -51,9 +51,9 @@ test("Performance testing module teaches core concepts through ten ordered lesso
 test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP and RAG", () => {
   const source = fs.readFileSync(agentsPath, "utf8");
   const titles = [
-    "ИИ-агенты в работе QA: что это и где они полезны",
+    "Виды ИИ-агентов для QA: IDE, фреймворки, платформы и специнструменты",
     "IDE для QA: проект, терминал, Git и отладка",
-    "Как ставить задачи агенту: контекст, промпт и план",
+    "Создание своего ИИ-агента с нуля в GitHub Codespaces",
     "Создание автотестов с агентом: от требования до проверенного теста",
     "Автотестовый фреймворк: Playwright, структура и поддержка",
     "Jenkins: запуск автотестов через CI pipeline",
@@ -70,7 +70,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "prompt injection", "traceId"]) {
+  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "prompt injection", "traceId", "GitHub Codespaces", "Copilot Free", ".github/copilot-instructions.md", "120 core-hours", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "Gemini Code Assist"]) {
     assert.ok(source.includes(term), `Missing AI-agent topic: ${term}`);
   }
 });
