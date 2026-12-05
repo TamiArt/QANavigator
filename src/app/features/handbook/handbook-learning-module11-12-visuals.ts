@@ -1,4 +1,4 @@
-import { Gauge, Activity, Network, Timer, ShieldCheck, Bot, BrainCircuit, Workflow, Code2, Terminal, GitPullRequest, FileText, Plug, LockKeyhole } from "lucide-react";
+import { Gauge, Activity, Network, Timer, ShieldCheck, Bot, BrainCircuit, Workflow, Code2, Terminal, GitPullRequest, FileText, Plug, LockKeyhole, ClipboardList } from "lucide-react";
 import type { LessonVisual } from "./handbook-learning-visual-types";
 
 const V = (
