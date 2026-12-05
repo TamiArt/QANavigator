@@ -268,10 +268,10 @@ git status
 ## Шаг 7. Сделай агента частью проекта
 
 В дополнение к инструкциям можно хранить:
-- `AGENTS.md` — общие правила работы агента (если выбранный агент поддерживает этот формат);
-- `tests/README.md` — команды запуска, структура и правила тестов;
-- `docs/qa/test-data.md` — описание безопасных тестовых данных без секретов;
-- `docs/qa/known-flakes.md` — известные flaky-тесты и причины;
+- \`AGENTS.md\` — общие правила работы агента (если выбранный агент поддерживает этот формат);
+- \`tests/README.md\` — команды запуска, структура и правила тестов;
+- \`docs/qa/test-data.md\` — описание безопасных тестовых данных без секретов;
+- \`docs/qa/known-flakes.md\` — известные flaky-тесты и причины;
 - OpenAPI и актуальные требования — как проверяемые источники для RAG.
 
 Не превращай память агента в источник истины: актуальное правило должно находиться в версии документа или кода, а агент должен ссылаться на этот источник.
@@ -307,7 +307,7 @@ Copilot Free — самый прямой вариант для Codespaces. Бе�
 - Agent mode: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
 - Бесплатные лимиты Codespaces: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 - Repository instructions: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide
-- Copilot plans: https://github.com/features/copilot/plans`,
+- Copilot plans: https://github.com/features/copilot/plans\`,
   },
   {
     id: "m12-04",
