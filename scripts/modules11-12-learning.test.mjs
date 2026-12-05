@@ -86,6 +86,7 @@ test("Every new lesson has a dedicated infographic and visual maps are registere
 test("New lesson template literals are balanced", () => {
   for (const path of [performancePath, agentsPath]) {
     const source = fs.readFileSync(path, "utf8");
+    assert.ok(!source.includes("```"), `Use tilde fences inside template literals: ${path}`);
     let count = 0;
     for (let index = 0; index < source.length; index += 1) {
       if (source.charCodeAt(index) !== 96) continue;
