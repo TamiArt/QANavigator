@@ -69,11 +69,13 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const selectModule = (index: number) => {
     setModuleIndex(index);
     setActiveIndex(0);
+    setIsQuickNavigationExpanded(false);
     scrollToLesson();
   };
 
   const selectLesson = (index: number) => {
     setActiveIndex(index);
+    setIsQuickNavigationExpanded(false);
     scrollToLesson();
   };
 
@@ -90,6 +92,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   };
 
   const goPrevious = () => {
+    setIsQuickNavigationExpanded(false);
     if (module.lessons.length === 0) {
       const previousModuleIndex = moduleIndex - 1;
       if (previousModuleIndex >= 0) {
@@ -107,6 +110,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   };
 
   const goNext = () => {
+    setIsQuickNavigationExpanded(false);
     markCompleted();
     if (module.lessons.length === 0) {
       if (moduleIndex < HANDBOOK_LEARNING_MODULES.length - 1) {
@@ -187,6 +191,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
                     setModuleIndex(result.moduleIndex);
                     setActiveIndex(result.lessonIndex);
                     setSearch("");
+                    setIsQuickNavigationExpanded(false);
                     scrollToLesson();
                   };
 
