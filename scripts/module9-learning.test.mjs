@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
 
-test("Module 9 is registered after Mobile QA and contains ten ordered lessons", () => {
+test("Module 9 is registered after Mobile QA and contains eleven ordered lessons", () => {
   const registry = fs.readFileSync("src/app/features/handbook/handbook-learning.ts", "utf8");
   const source = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8");
   const expected = [
@@ -15,13 +15,14 @@ test("Module 9 is registered after Mobile QA and contains ten ordered lessons", 
   "Finverse Bank: архитектура, сервисы, базы данных и API-контракты",
   "Платежи, P2P, антифрод и бизнес-правила Finverse",
   "Сквозное расследование инцидента и вопросы QA на собеседовании",
-  "Grafana для QA: мониторинг, дашборды и расследование инцидентов"
+  "Grafana для QA: мониторинг, дашборды и расследование инцидентов",
+  "Camunda: BPMN, DMN и оркестрация бизнес-процессов"
 ];
   assert.ok(registry.includes('id: "module-9-distributed-systems"'));
   assert.ok(registry.includes('title: "Модуль 9 — Микросервисы, Kafka, логи и расследование инцидентов"'));
   assert.ok(registry.includes("lessons: HANDBOOK_LEARNING_MODULE_9_LESSONS"));
   assert.ok(registry.includes('from "./handbook-learning-module9"'));
-  assert.equal(source.split('id: "m9-').length - 1, 10);
+  assert.equal(source.split('id: "m9-').length - 1, 11);
   const positions = expected.map((title) => {
     const position = source.indexOf('title: ' + JSON.stringify(title));
     assert.notEqual(position, -1, "Missing lesson: " + title);
@@ -32,7 +33,7 @@ test("Module 9 is registered after Mobile QA and contains ten ordered lessons", 
 
 test("Every Module 9 lesson has its own infographic model", () => {
   const visuals = fs.readFileSync("src/app/features/handbook/handbook-learning-module9-visuals.ts", "utf8");
-  for (let i = 1; i <= 10; i += 1) {
+  for (let i = 1; i <= 11; i += 1) {
     const id = "m9-" + String(i).padStart(2, "0");
     assert.ok(visuals.includes('"' + id + '": V('), "Missing infographic for " + id);
   }
@@ -45,8 +46,8 @@ test("Module 9 covers the requested distributed-system investigation topics", ()
   }
 });
 
-test("Module 9 lesson templates preserve all ten lesson bodies", () => {
+test("Module 9 lesson templates preserve all eleven lesson bodies", () => {
   const source = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8");
   assert.equal((source.match(/id: "m9-\d{2}"/g) || []).length, 10);
-  assert.equal((source.match(/content: "/g) || []).length, 10);
+  assert.equal((source.match(/content: "/g) || []).length, 11);
 });
