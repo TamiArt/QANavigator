@@ -57,7 +57,9 @@ export const MODULE_9_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Оформить результат", text: "Тест-кейс описывает проверку; баг-репорт фиксирует отклонение от ожиданий." },
   ], "Не назначай виноватый сервис без подтверждающих данных."),
   "m9-10": V("network", ["Источники", "Metrics", "Logs", "Traces", "Dashboards", "Alerts"], Network, "mint", [
-    { title: "Источники данных", text: "Prometheus, Loki, Tempo, Elasticsearch и другие системы предоставляют данные Grafana." },
+    { title: "Prometheus собирает метрики", text: "Prometheus опрашивает targets и exporters по scrape interval, хранит samples в TSDB и отвечает на PromQL-запросы." },
+    { title: "Grafana визуализирует", text: "Grafana подключается к Prometheus как datasource, выполняет запросы и показывает метрики на dashboards и в Explore." },
+    { title: "Другие источники", text: "Loki, Tempo, Elasticsearch и другие системы предоставляют Grafana логи, traces и дополнительные данные." },
     { title: "Исследование", text: "Explore, PromQL и LogQL помогают найти аномалию и связать её с конкретным временем." },
     { title: "QA-практика", text: "Сопоставляй latency, RPS, ошибки, ресурсы, CI-результаты, логи и trace ID." },
     { title: "Оповещения", text: "Alert rules, contact points и policies сообщают о нарушении согласованных порогов." },
