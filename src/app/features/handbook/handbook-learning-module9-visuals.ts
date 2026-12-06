@@ -1,4 +1,4 @@
-import { ClipboardCheck, Database, FileText, GitBranch, Network, Search, ShieldCheck } from "lucide-react";
+import { ClipboardCheck, Database, FileText, GitBranch, Network, Search, ShieldCheck, Workflow } from "lucide-react";
 import type { LessonVisual } from "./handbook-learning-visual-types";
 
 const V = (
@@ -65,4 +65,10 @@ export const MODULE_9_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "QA-практика", text: "Сопоставляй latency, RPS, ошибки, ресурсы, CI-результаты, логи и trace ID." },
     { title: "Оповещения", text: "Alert rules, contact points и policies сообщают о нарушении согласованных порогов." },
   ], "Grafana визуализирует данные источников; график указывает направление расследования, но не доказывает первопричину."),
+  "m9-11": V("flow", ["Start Event", "BPMN", "DMN Gateway", "Service Task", "Worker", "User Task", "Incident"], Workflow, "blue", [
+    { title: "Модель процесса", text: "BPMN описывает шаги и переходы; DMN задаёт проверяемые бизнес-решения." },
+    { title: "Исполнение", text: "Движок ведёт process instance, передаёт задания workers и ожидает события или пользовательские действия." },
+    { title: "Сбои и повторы", text: "Проверяй retries, incidents, идемпотентность и восстановление после ошибки внешнего сервиса." },
+    { title: "Сквозной контроль", text: "Сверяй маршрут процесса, переменные, API, БД, права и конечный бизнес-результат." },
+  ], "HTTP 200 одного шага не доказывает успешное завершение всего процесса."),
 };
