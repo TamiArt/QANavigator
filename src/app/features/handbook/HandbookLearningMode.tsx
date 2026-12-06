@@ -27,7 +27,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const [moduleIndex, setModuleIndex] = React.useState(0);
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [search, setSearch] = React.useState("");
-  const [isQuickNavigationExpanded, setIsQuickNavigationExpanded] = React.useState(false);
+  const [isQuickNavigationExpanded, setIsQuickNavigationExpanded] = React.useState(true);
   const lessonArticleRef = React.useRef<HTMLElement | null>(null);
 
   const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
