@@ -230,9 +230,9 @@ test("Learning Mode searches all modules and lessons, highlights matches, and op
 });
 
 
-test("Learning Mode quick navigation is collapsed by default and expands on demand", () => {
+test("Learning Mode quick navigation is expanded on entry and collapses after module or lesson selection", () => {
   const source = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
-  assert.match(source, /const \[isQuickNavigationExpanded, setIsQuickNavigationExpanded\] = React\.useState\(false\)/);
+  assert.match(source, /const \[isQuickNavigationExpanded, setIsQuickNavigationExpanded\] = React\.useState\(true\)/);
   assert.match(source, /aria-expanded=\{isQuickNavigationExpanded\}/);
   assert.match(source, /aria-controls="learning-quick-navigation-content"/);
   assert.match(source, /onClick=\{\(\) => setIsQuickNavigationExpanded\(\(expanded\) => !expanded\)\}/);
