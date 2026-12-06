@@ -45,8 +45,8 @@ test("Module 9 covers the requested distributed-system investigation topics", ()
   }
 });
 
-test("Module 9 lesson templates preserve all nine lesson bodies", () => {
+test("Module 9 lesson templates preserve all ten lesson bodies", () => {
   const source = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8");
   assert.equal((source.match(/id: "m9-\d{2}"/g) || []).length, 10);
-  assert.equal((source.match(/content: "/g) || []).length, 9);
+  assert.equal((source.match(/content: "/g) || []).length, 10);
 });
