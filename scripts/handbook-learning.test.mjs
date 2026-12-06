@@ -240,4 +240,8 @@ test("Learning Mode quick navigation is collapsed by default and expands on dema
   assert.match(source, /translate\(language, "learning\.quickNavigation"\)/);
   assert.match(source, /HANDBOOK_LEARNING_MODULES\.map/);
   assert.match(source, /module\.lessons\.map/);
+  assert.match(source, /const selectModule = \(index: number\) => \{[\s\S]*?setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const selectLesson = \(index: number\) => \{[\s\S]*?setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const goNext = \(\) => \{\s*setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const goPrevious = \(\) => \{\s*setIsQuickNavigationExpanded\(false\)/);
 });
