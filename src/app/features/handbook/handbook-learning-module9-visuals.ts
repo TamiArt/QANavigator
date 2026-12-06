@@ -56,4 +56,10 @@ export const MODULE_9_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Собрать evidence", text: "Сохрани безопасные request/response, traceId, логи и состояние данных." },
     { title: "Оформить результат", text: "Тест-кейс описывает проверку; баг-репорт фиксирует отклонение от ожиданий." },
   ], "Не назначай виноватый сервис без подтверждающих данных."),
+  "m9-10": V("network", ["Источники", "Metrics", "Logs", "Traces", "Dashboards", "Alerts"], Network, "mint", [
+    { title: "Источники данных", text: "Prometheus, Loki, Tempo, Elasticsearch и другие системы предоставляют данные Grafana." },
+    { title: "Исследование", text: "Explore, PromQL и LogQL помогают найти аномалию и связать её с конкретным временем." },
+    { title: "QA-практика", text: "Сопоставляй latency, RPS, ошибки, ресурсы, CI-результаты, логи и trace ID." },
+    { title: "Оповещения", text: "Alert rules, contact points и policies сообщают о нарушении согласованных порогов." },
+  ], "Grafana визуализирует данные источников; график указывает направление расследования, но не доказывает первопричину."),
 };
