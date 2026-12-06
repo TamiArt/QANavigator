@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, GraduationCap, List, PanelTop, Search, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, List, Search, X } from "lucide-react";
 import { MarkdownView } from "../../components/shared";
 import { useLocalStorage } from "../../hooks/use-local-storage";
 import { STORAGE_KEYS } from "../../core/constants";
@@ -27,6 +27,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const [moduleIndex, setModuleIndex] = React.useState(0);
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [search, setSearch] = React.useState("");
+  const [isQuickNavigationExpanded, setIsQuickNavigationExpanded] = React.useState(true);
   const lessonArticleRef = React.useRef<HTMLElement | null>(null);
 
   const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
@@ -68,11 +69,13 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const selectModule = (index: number) => {
     setModuleIndex(index);
     setActiveIndex(0);
+    setIsQuickNavigationExpanded(false);
     scrollToLesson();
   };
 
   const selectLesson = (index: number) => {
     setActiveIndex(index);
+    setIsQuickNavigationExpanded(false);
     scrollToLesson();
   };
 
@@ -89,6 +92,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   };
 
   const goPrevious = () => {
+    setIsQuickNavigationExpanded(false);
     if (module.lessons.length === 0) {
       const previousModuleIndex = moduleIndex - 1;
       if (previousModuleIndex >= 0) {
@@ -106,6 +110,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   };
 
   const goNext = () => {
+    setIsQuickNavigationExpanded(false);
     markCompleted();
     if (module.lessons.length === 0) {
       if (moduleIndex < HANDBOOK_LEARNING_MODULES.length - 1) {
@@ -186,6 +191,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
                     setModuleIndex(result.moduleIndex);
                     setActiveIndex(result.lessonIndex);
                     setSearch("");
+                    setIsQuickNavigationExpanded(false);
                     scrollToLesson();
                   };
 
@@ -218,14 +224,26 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
 
       <nav
         aria-label={language === "en" ? "Module and lesson navigation" : "Навигация по модулям и темам"}
-        className="sticky top-2 z-20 rounded-2xl border border-border bg-card/95 p-3 shadow-sm backdrop-blur"
+        className="sticky top-2 z-20 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-sm backdrop-blur"
       >
-        <div className="flex items-center gap-2 mb-3">
-          <PanelTop className="w-4 h-4 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translate(language, "learning.quickNavigation")}</span>
-        </div>
+        <button
+          type="button"
+          aria-expanded={isQuickNavigationExpanded}
+          aria-controls="learning-quick-navigation-content"
+          onClick={() => setIsQuickNavigationExpanded((expanded) => !expanded)}
+          className="flex min-h-8 w-full items-center justify-between gap-2 text-left"
+        >
+          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <List className="h-4 w-4 text-primary" />
+            {translate(language, "learning.quickNavigation")}
+          </span>
+          {isQuickNavigationExpanded
+            ? <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
+            : <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
+        </button>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5" role="group" aria-label={translate(language, "learning.moduleChoice")}>
+        <div id="learning-quick-navigation-content" hidden={!isQuickNavigationExpanded}>
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-3 xl:grid-cols-5" role="group" aria-label={translate(language, "learning.moduleChoice")}>
           {HANDBOOK_LEARNING_MODULES.map((item, index) => {
             const isActive = index === moduleIndex;
             const itemCompleted = item.lessons.filter((lesson) => completed.has(lesson.id)).length;
@@ -271,6 +289,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
                 </button>
               );
             })}
+          </div>
           </div>
         </div>
       </nav>

@@ -228,3 +228,20 @@ test("Learning Mode searches all modules and lessons, highlights matches, and op
   assert.match(source, /Очистить поиск/);
   assert.match(source, /Ничего не найдено/);
 });
+
+
+test("Learning Mode quick navigation is expanded on entry and collapses after module or lesson selection", () => {
+  const source = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
+  assert.match(source, /const \[isQuickNavigationExpanded, setIsQuickNavigationExpanded\] = React\.useState\(true\)/);
+  assert.match(source, /aria-expanded=\{isQuickNavigationExpanded\}/);
+  assert.match(source, /aria-controls="learning-quick-navigation-content"/);
+  assert.match(source, /onClick=\{\(\) => setIsQuickNavigationExpanded\(\(expanded\) => !expanded\)\}/);
+  assert.match(source, /id="learning-quick-navigation-content" hidden=\{!isQuickNavigationExpanded\}/);
+  assert.match(source, /translate\(language, "learning\.quickNavigation"\)/);
+  assert.match(source, /HANDBOOK_LEARNING_MODULES\.map/);
+  assert.match(source, /module\.lessons\.map/);
+  assert.match(source, /const selectModule = \(index: number\) => \{[\s\S]*?setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const selectLesson = \(index: number\) => \{[\s\S]*?setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const goNext = \(\) => \{\s*setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const goPrevious = \(\) => \{\s*setIsQuickNavigationExpanded\(false\)/);
+});
