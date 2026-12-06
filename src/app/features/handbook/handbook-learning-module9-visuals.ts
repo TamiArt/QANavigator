@@ -1,4 +1,4 @@
-import { ClipboardCheck, Database, FileText, GitBranch, Network, Search, ShieldCheck } from "lucide-react";
+import { ClipboardCheck, Database, FileText, GitBranch, Network, Search, ShieldCheck, Workflow } from "lucide-react";
 import type { LessonVisual } from "./handbook-learning-visual-types";
 
 const V = (
@@ -21,11 +21,12 @@ export const MODULE_9_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Структура", text: "JSON-поля: время, сервис, окружение, статус и traceId." },
     { title: "Диагностика", text: "Централизованный сбор объединяет источники; проверь порог, доставку и индекс." },
   ], "Лог — свидетельство этапа, а не самостоятельное доказательство дефекта."),
-  "m9-03": V("flow", ["Время", "Окружение", "KQL", "traceId", "Хронология"], Search, "mint", [
-    { title: "Discover", text: "Search bar, Time picker, Available fields, Histogram и Document table." },
-    { title: "Фильтрация", text: "Используй event.status, service, level и traceId.keyword." },
-    { title: "Контекст", text: "Сравни событие с запросом, тестовыми данными и ожидаемым результатом." },
-  ], "traceId связывает события одной операции между сервисами."),
+  "m9-03": V("flow", ["Время", "Окружение", "KQL", "GlitchTip", "traceId"], Search, "mint", [
+    { title: "Discover", text: "Search bar, Time picker, Available fields, Histogram и Document table для поиска документов Elasticsearch." },
+    { title: "GlitchTip", text: "Error tracking: issue groups, stack trace, breadcrumbs, release и environment помогают расследовать исключения приложений." },
+    { title: "Корреляция", text: "Сопоставляй время, release, environment, request_id и trace_id в GlitchTip и Kibana, если приложение передаёт общие идентификаторы." },
+    { title: "Контекст", text: "Сравни событие с запросом, тестовыми данными и ожидаемым результатом; маскируй секреты и персональные данные." },
+  ], "GlitchTip группирует ошибки приложений, Kibana помогает искать централизованные логи Elasticsearch."),
   "m9-04": V("network", ["Producer", "Topic", "Partition", "Consumer group"], Network, "blue", [
     { title: "Producer", text: "Публикует событие в топик." },
     { title: "Topic / Partition", text: "Топик содержит партиции; у каждой свои копии, Leader и Followers." },
@@ -56,4 +57,18 @@ export const MODULE_9_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Собрать evidence", text: "Сохрани безопасные request/response, traceId, логи и состояние данных." },
     { title: "Оформить результат", text: "Тест-кейс описывает проверку; баг-репорт фиксирует отклонение от ожиданий." },
   ], "Не назначай виноватый сервис без подтверждающих данных."),
+  "m9-10": V("network", ["Источники", "Metrics", "Logs", "Traces", "Dashboards", "Alerts"], Network, "mint", [
+    { title: "Prometheus собирает метрики", text: "Prometheus опрашивает targets и exporters по scrape interval, хранит samples в TSDB и отвечает на PromQL-запросы." },
+    { title: "Grafana визуализирует", text: "Grafana подключается к Prometheus как datasource, выполняет запросы и показывает метрики на dashboards и в Explore." },
+    { title: "Другие источники", text: "Loki, Tempo, Elasticsearch и другие системы предоставляют Grafana логи, traces и дополнительные данные." },
+    { title: "Исследование", text: "Explore, PromQL и LogQL помогают найти аномалию и связать её с конкретным временем." },
+    { title: "QA-практика", text: "Сопоставляй latency, RPS, ошибки, ресурсы, CI-результаты, логи и trace ID." },
+    { title: "Оповещения", text: "Alert rules, contact points и policies сообщают о нарушении согласованных порогов." },
+  ], "Grafana визуализирует данные источников; график указывает направление расследования, но не доказывает первопричину."),
+  "m9-11": V("flow", ["Start Event", "BPMN", "DMN Gateway", "Service Task", "Worker", "User Task", "Incident"], Workflow, "blue", [
+    { title: "Модель процесса", text: "BPMN описывает шаги и переходы; DMN задаёт проверяемые бизнес-решения." },
+    { title: "Исполнение", text: "Движок ведёт process instance, передаёт задания workers и ожидает события или пользовательские действия." },
+    { title: "Сбои и повторы", text: "Проверяй retries, incidents, идемпотентность и восстановление после ошибки внешнего сервиса." },
+    { title: "Сквозной контроль", text: "Сверяй маршрут процесса, переменные, API, БД, права и конечный бизнес-результат." },
+  ], "HTTP 200 одного шага не доказывает успешное завершение всего процесса."),
 };
