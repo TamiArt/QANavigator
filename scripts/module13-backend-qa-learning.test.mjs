@@ -26,6 +26,12 @@ test("Module focuses on interview gaps and reuses existing backend lessons", () 
   }
   assert.ok(source.includes("#learning/module-7-sql/"), "SQL lesson references are missing");
   assert.match(source, /модуль 9/);
+  assert.ok(source.includes("DDL (Data Definition Language)"), "DDL definition is missing");
+  assert.ok(source.includes("DML (Data Manipulation Language)"), "DML definition is missing");
+  assert.ok(source.includes("Неповторяемое чтение"), "Isolation anomalies need explanation");
+  assert.ok(source.includes("Фантомное чтение"), "Phantom reads need explanation");
+  assert.ok(source.includes("JOIN — соединение таблиц"), "JOIN explanation is missing");
+  assert.ok(source.includes("всё вместе или ничего") || source.includes("все вместе или ничего"), "Transaction explanation is missing");
 });
 
 test("Repeated topics link to exact in-app lessons and handbook articles", () => {
@@ -68,6 +74,7 @@ test("MarkdownView renders safe in-app links used by the module", () => {
   const source = fs.readFileSync(modulePath, "utf8");
   assert.ok(renderer.includes("a-zA-Z0-9/_-"), "MarkdownView must restrict internal link targets");
   assert.ok(renderer.includes("font-medium text-primary underline"), "In-app links need visible link styling");
+  assert.ok(renderer.includes("cursor-pointer") && renderer.includes("hover:bg-primary/10"), "In-app links need a pointer cursor and hover highlight");
   assert.ok(source.includes("\\n```sql"), "SQL examples must use MarkdownView-supported code fences");
   assert.doesNotMatch(source, /~~~sql/);
 });
