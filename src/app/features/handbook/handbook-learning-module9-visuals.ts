@@ -32,11 +32,7 @@ export const MODULE_9_LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Распределение", text: "Partition — отдельный журнал; replicas — копии этой partition на других brokers. У каждой partition свой leader." },
     { title: "Путь события", text: "Producer отправляет key + payload в topic; partitioner выбирает partition; сообщение получает offset." },
     { title: "Чтение", text: "Consumer group получает partitions; разные groups читают один topic независимо." },
-  ], "Cluster → Brokers → Topics → Partitions → Messages. Replicas копируют partitions, а не создают новые topics.");
-    { title: "Producer", text: "Публикует событие в топик." },
-    { title: "Topic / Partition", text: "Топик содержит партиции; у каждой свои копии, Leader и Followers." },
-    { title: "Consumer", text: "Читает события; offset хранит позицию чтения." },
-  ], "Чтение сообщения не удаляет его из топика."),
+  ], "Cluster → Brokers → Topics → Partitions → Messages. Replicas копируют partitions, а не создают новые topics."),
   "m9-05": V("compare", ["acks=0", "acks=1", "acks=all", "Retry", "Idempotency"], ShieldCheck, "orange", [
     { title: "Подтверждения", text: "Разные acks задают уровень подтверждения записи producer." },
     { title: "Повторная доставка", text: "Падение до commit offset может привести к повторной доставке и дублям." },
