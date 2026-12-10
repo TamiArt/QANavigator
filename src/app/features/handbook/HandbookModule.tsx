@@ -35,6 +35,10 @@ export function HandbookModule() {
         setLearningMode(false);
         setExpandedId(articleId);
         setActiveSearchMatch(null);
+        setSearch("");
+        setActiveCategory(null);
+        setLevelFilter(null);
+        setCheatSheet(false);
         return;
       }
       if (parseLearningDeepLink(window.location.hash)) setLearningMode(true);
