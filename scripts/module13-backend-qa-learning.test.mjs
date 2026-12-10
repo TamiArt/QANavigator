@@ -66,9 +66,9 @@ test("Knowledge base and Learning Mode resolve shareable deep links", () => {
 test("MarkdownView renders safe in-app links used by the module", () => {
   const renderer = fs.readFileSync("src/app/components/shared.tsx", "utf8");
   const source = fs.readFileSync(modulePath, "utf8");
-  assert.match(renderer, /\\[\(\^/);
-  assert.match(renderer, /a-zA-Z0-9\\/_-/);
-  assert.match(source, /\\n```sql/);
+  assert.ok(renderer.includes("a-zA-Z0-9/_-"), "MarkdownView must restrict internal link targets");
+  assert.ok(renderer.includes("font-medium text-primary underline"), "In-app links need visible link styling");
+  assert.ok(source.includes("\\n```sql"), "SQL examples must use MarkdownView-supported code fences");
   assert.doesNotMatch(source, /~~~sql/);
 });
 
