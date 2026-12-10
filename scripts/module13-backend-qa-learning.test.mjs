@@ -34,16 +34,16 @@ test("Repeated topics link to exact in-app lessons and handbook articles", () =>
   const module7 = fs.readFileSync("src/app/features/handbook/handbook-learning-module7.ts", "utf8");
   const module9 = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8");
   const articleRegistry = fs.readFileSync("src/app/handbook-data-part-6.ts", "utf8");
-  const lessonSources = [registry, module7, module9].join("\\n");
+  const lessonSources = [registry, module7, module9].join("\n");
 
-  const learningLinks = [...module13.matchAll(/\\]\\(#learning\\/([^/]+)\\/([^ )]+)\\)/g)];
+  const learningLinks = [...module13.matchAll(/\]\(#learning\/([^/]+)\/([^ )]+)\)/g)];
   assert.ok(learningLinks.length >= 10, "Expected direct links to existing learning lessons");
   for (const [, moduleId, lessonId] of learningLinks) {
     assert.ok(lessonSources.includes(`id: "${moduleId}"`), `Unknown learning module: ${moduleId}`);
     assert.ok(lessonSources.includes(`id: "${lessonId}"`), `Unknown learning lesson: ${lessonId}`);
   }
 
-  const articleLinks = [...module13.matchAll(/\\]\\(#handbook-article\\/([^ )]+)\\)/g)];
+  const articleLinks = [...module13.matchAll(/\]\(#handbook-article\/([^ )]+)\)/g)];
   assert.ok(articleLinks.some(([, topicId]) => topicId === "db1"), "SQL article link is missing");
   assert.ok(articleLinks.some(([, topicId]) => topicId === "fundamentals-requirements"), "Requirements article link is missing");
   assert.ok(articleRegistry.includes('id: "db1"'), "SQL article target does not exist");
@@ -57,7 +57,7 @@ test("Knowledge base and Learning Mode resolve shareable deep links", () => {
   const learning = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
   assert.match(deepLinks, /parseLearningDeepLink/);
   assert.match(deepLinks, /parseHandbookArticleDeepLink/);
-  assert.match(app, /isHandbookDeepLink\\(window\\.location\\.hash\\)/);
+  assert.match(app, /isHandbookDeepLink\(window\.location\.hash\)/);
   assert.match(handbook, /hashchange/);
   assert.match(learning, /hashchange/);
   assert.match(learning, /getLearningDeepLink/);
