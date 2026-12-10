@@ -47,10 +47,10 @@ test("Module avoids re-teaching foundations and focuses on backend QA practice",
     "модуль 5", "модуль 6", "где искать логи", "devtools", "network",
     "kibana", "grafana", "sentry", "jaeger", "traceid", "requestid",
     "observability", "metrics", "traces", "foreign key", "unique",
-    "migration", "exists", "row_number", "race condition", "lost update",
+    "миграция", "exists", "row_number", "race condition", "lost update",
     "idor", "bola", "mass assignment", "redis", "ttl", "cursor",
     "circuit breaker", "backoff", "saga", "outbox", "inbox",
-    "root cause", "idempotency key", "consumer"
+    "первопричина", "idempotency key", "consumer"
   ]) assert.ok(source.includes(term), "Missing coverage: " + term);
   assert.ok(source.includes("#learning/module-5-network-api/m5-01"));
   assert.ok(source.includes("#learning/module-6-api/m6-05"));
