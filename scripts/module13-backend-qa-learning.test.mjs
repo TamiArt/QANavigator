@@ -28,6 +28,41 @@ test("Module focuses on interview gaps and reuses existing backend lessons", () 
   assert.match(source, /модуль 9/);
 });
 
+test("Repeated topics link to exact in-app lessons and handbook articles", () => {
+  const module13 = fs.readFileSync(modulePath, "utf8");
+  const registry = fs.readFileSync(registryPath, "utf8");
+  const module7 = fs.readFileSync("src/app/features/handbook/handbook-learning-module7.ts", "utf8");
+  const module9 = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8");
+  const articleRegistry = fs.readFileSync("src/app/handbook-data-part-6.ts", "utf8");
+  const lessonSources = [registry, module7, module9].join("\\n");
+
+  const learningLinks = [...module13.matchAll(/\\]\\(#learning\\/([^/]+)\\/([^ )]+)\\)/g)];
+  assert.ok(learningLinks.length >= 10, "Expected direct links to existing learning lessons");
+  for (const [, moduleId, lessonId] of learningLinks) {
+    assert.ok(lessonSources.includes(`id: "${moduleId}"`), `Unknown learning module: ${moduleId}`);
+    assert.ok(lessonSources.includes(`id: "${lessonId}"`), `Unknown learning lesson: ${lessonId}`);
+  }
+
+  const articleLinks = [...module13.matchAll(/\\]\\(#handbook-article\\/([^ )]+)\\)/g)];
+  assert.ok(articleLinks.some(([, topicId]) => topicId === "db1"), "SQL article link is missing");
+  assert.ok(articleLinks.some(([, topicId]) => topicId === "fundamentals-requirements"), "Requirements article link is missing");
+  assert.ok(articleRegistry.includes('id: "db1"'), "SQL article target does not exist");
+  assert.ok(fs.readFileSync("src/app/handbook-curriculum.ts", "utf8").includes('id: "fundamentals-requirements"'));
+});
+
+test("Knowledge base and Learning Mode resolve shareable deep links", () => {
+  const deepLinks = fs.readFileSync("src/app/features/handbook/handbook-deep-links.ts", "utf8");
+  const app = fs.readFileSync("src/app/App.tsx", "utf8");
+  const handbook = fs.readFileSync("src/app/features/handbook/HandbookModule.tsx", "utf8");
+  const learning = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
+  assert.match(deepLinks, /parseLearningDeepLink/);
+  assert.match(deepLinks, /parseHandbookArticleDeepLink/);
+  assert.match(app, /isHandbookDeepLink\\(window\\.location\\.hash\\)/);
+  assert.match(handbook, /hashchange/);
+  assert.match(learning, /hashchange/);
+  assert.match(learning, /getLearningDeepLink/);
+});
+
 test("Every new lesson has a dedicated infographic", () => {
   const visuals = fs.readFileSync(visualsPath, "utf8");
   const renderer = fs.readFileSync(rendererPath, "utf8");
