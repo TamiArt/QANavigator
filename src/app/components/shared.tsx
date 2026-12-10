@@ -167,6 +167,7 @@ export function MarkdownView({ content, compact = false, extraCompactLists = fal
     },
   );
   const html = contentWithTables
+    .replace(/\[([^\]]+)\]\((#[a-zA-Z0-9/_-]+)\)/g, '<a href="$2" class="font-medium text-primary underline underline-offset-2 hover:opacity-80">$1</a>')
     .replace(/^### (.+)$/gm, `<h3 class="text-base font-semibold ${compact ? "mt-2 mb-1" : "mt-4 mb-1.5"} text-foreground">$1</h3>`)
     .replace(/^## (.+)$/gm, `<h2 class="text-lg font-semibold ${compact ? "mt-3 mb-1" : "mt-5 mb-2"} text-foreground">$1</h2>`)
     .replace(/^# (.+)$/gm, `<h1 class="text-xl font-bold ${compact ? "mt-4 mb-1" : "mt-6 mb-2"} text-foreground">$1</h1>`)
