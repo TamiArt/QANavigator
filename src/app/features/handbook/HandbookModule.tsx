@@ -9,6 +9,7 @@ import { HANDBOOK } from "../../handbook-data";
 import { HANDBOOK_SECTION_BY_TOPIC } from "../../handbook-hierarchy";
 import { HandbookImages } from "../../components/handbook/HandbookImages";
 import { HandbookLearningMode } from "./HandbookLearningMode";
+import { parseHandbookArticleDeepLink, parseLearningDeepLink } from "./handbook-deep-links";
 import { HighlightedText, normalizeSearchQuery, SearchMatches } from "../../components/handbook/SearchHighlights";
 
 // MODULE 7: QA HANDBOOK
@@ -18,10 +19,34 @@ export function HandbookModule() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [levelFilter, setLevelFilter] = useState<string | null>(null);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(() =>
+    typeof window !== "undefined" ? parseHandbookArticleDeepLink(window.location.hash) : null,
+  );
   const [cheatSheet, setCheatSheet] = useState(false);
-  const [learningMode, setLearningMode] = useState(false);
+  const [learningMode, setLearningMode] = useState(() =>
+    typeof window !== "undefined" && Boolean(parseLearningDeepLink(window.location.hash)),
+  );
   const [activeSearchMatch, setActiveSearchMatch] = useState<number | null>(null);
+
+  useEffect(() => {
+    const syncDeepLink = () => {
+      const articleId = parseHandbookArticleDeepLink(window.location.hash);
+      if (articleId) {
+        setLearningMode(false);
+        setExpandedId(articleId);
+        setActiveSearchMatch(null);
+        setSearch("");
+        setActiveCategory(null);
+        setLevelFilter(null);
+        setCheatSheet(false);
+        return;
+      }
+      if (parseLearningDeepLink(window.location.hash)) setLearningMode(true);
+    };
+
+    window.addEventListener("hashchange", syncDeepLink);
+    return () => window.removeEventListener("hashchange", syncDeepLink);
+  }, []);
 
   useEffect(() => {
     if (expandedId === null || activeSearchMatch === null) return;
@@ -45,7 +70,10 @@ ${t.tags.join(" ")}`.replace(/\s+/g, " ").toLocaleLowerCase("ru");
   const techDesignTopics = ["td1", "td2", "td3", "td4", "td5"];
 
   if (learningMode) {
-    return <HandbookLearningMode onBack={() => setLearningMode(false)} />;
+    return <HandbookLearningMode onBack={() => {
+      setLearningMode(false);
+      if (parseLearningDeepLink(window.location.hash)) window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }} />;
   }
 
   return (

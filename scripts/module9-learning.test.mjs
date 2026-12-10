@@ -51,3 +51,17 @@ test("Module 9 lesson templates preserve all eleven lesson bodies", () => {
   assert.equal((source.match(/id: "m9-\d{2}"/g) || []).length, 11);
   assert.equal((source.match(/content: "/g) || []).length, 11);
 });
+
+test("Kafka lesson explains the cluster-to-message hierarchy and partition selection", () => {
+  const source = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8").toLowerCase();
+  const visuals = fs.readFileSync("src/app/features/handbook/handbook-learning-module9-visuals.ts", "utf8");
+  const lessonStart = source.indexOf('id: "m9-04"');
+  const lessonEnd = source.indexOf('id: "m9-05"', lessonStart);
+  const lesson = source.slice(lessonStart, lessonEnd);
+  for (const term of ["kafka cluster", "broker", "topic", "partition", "replica", "leader", "follower", "producer", "partitioner", "key", "payload", "offset", "consumer group", "rebalance"]) {
+    assert.ok(lesson.includes(term), "Kafka partition lesson is missing: " + term);
+  }
+  assert.ok(lesson.includes("key не создаёт партицию"), "Must distinguish a message key from partition creation");
+  assert.ok(lesson.includes("offset 0"), "Must explain offsets inside each partition");
+  assert.ok(visuals.includes('"m9-04": V("network", ["Cluster", "Brokers", "Topics", "Partitions", "Replicas", "Messages / Offsets"]'));
+});

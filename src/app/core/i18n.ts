@@ -49,6 +49,7 @@ const translations = {
     "module.module-6-api": "Module 6 — Working with APIs",
     "module.module-7-sql": "Module 7 — SQL",
     "module.module-8-mobile-testing": "Module 8 — Mobile Testing",
+    "module.module-13-backend-qa-interview": "Module 13 — Backend QA Interview Preparation",
   },
   en: {
     "app.aiConnected": "AI connected",
@@ -98,6 +99,7 @@ const translations = {
     "module.module-6-api": "Module 6 — Working with APIs",
     "module.module-7-sql": "Module 7 — SQL",
     "module.module-8-mobile-testing": "Module 8 — Mobile Testing",
+    "module.module-13-backend-qa-interview": "Module 13 — Backend QA Interview Preparation",
   },
 } as const;
 

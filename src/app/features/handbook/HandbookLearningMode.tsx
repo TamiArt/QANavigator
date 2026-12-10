@@ -10,6 +10,7 @@ import { useApp } from "../../core/app-context";
 import { translate, getModuleTitle } from "../../core/i18n";
 import { getLearningLessonTitle } from "./handbook-learning";
 import { HighlightedText, normalizeSearchQuery, SearchMatches } from "../../components/handbook/SearchHighlights";
+import { getLearningDeepLink, parseLearningDeepLink } from "./handbook-deep-links";
 
 interface LearningProgress {
   completedLessonIds: string[];
@@ -24,15 +25,37 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
     INITIAL_PROGRESS,
     isHandbookLearningProgressStorageValue,
   );
-  const [moduleIndex, setModuleIndex] = React.useState(0);
-  const [activeIndex, setActiveIndex] = React.useState(0);
+  const initialDeepLink = typeof window !== "undefined" ? parseLearningDeepLink(window.location.hash) : null;
+  const [moduleIndex, setModuleIndex] = React.useState(initialDeepLink?.moduleIndex ?? 0);
+  const [activeIndex, setActiveIndex] = React.useState(initialDeepLink?.lessonIndex ?? 0);
   const [search, setSearch] = React.useState("");
   const [isQuickNavigationExpanded, setIsQuickNavigationExpanded] = React.useState(true);
   const lessonArticleRef = React.useRef<HTMLElement | null>(null);
 
+  React.useEffect(() => {
+    const syncLessonFromHash = () => {
+      const target = parseLearningDeepLink(window.location.hash);
+      if (!target) return;
+      setModuleIndex(target.moduleIndex);
+      setActiveIndex(target.lessonIndex);
+      setIsQuickNavigationExpanded(false);
+    };
+
+    window.addEventListener("hashchange", syncLessonFromHash);
+    return () => window.removeEventListener("hashchange", syncLessonFromHash);
+  }, []);
+
   const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
   const completed = new Set(progress.completedLessonIds);
   const activeLesson = module.lessons[activeIndex];
+
+  React.useEffect(() => {
+    if (!activeLesson) return;
+    const nextHash = getLearningDeepLink(module.id, activeLesson.id);
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${nextHash}`);
+    }
+  }, [module.id, activeLesson?.id]);
   const completedCount = module.lessons.filter((lesson) => completed.has(lesson.id)).length;
   const progressPercent = module.lessons.length
     ? Math.round((completedCount / module.lessons.length) * 100)

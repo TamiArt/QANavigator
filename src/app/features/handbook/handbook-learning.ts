@@ -11,6 +11,7 @@ import { HANDBOOK_LEARNING_MODULE_9_LESSONS } from "./handbook-learning-module9"
 import { HANDBOOK_LEARNING_MODULE_10_LESSONS } from "./handbook-learning-module10";
 import { HANDBOOK_LEARNING_MODULE_11_LESSONS } from "./handbook-learning-module11";
 import { HANDBOOK_LEARNING_MODULE_12_LESSONS } from "./handbook-learning-module12";
+import { HANDBOOK_LEARNING_MODULE_13_LESSONS } from "./handbook-learning-module13";
 
 
 export interface LearningLesson {
@@ -405,6 +406,11 @@ export const HANDBOOK_LEARNING_MODULES: readonly LearningModule[] = [
     id: "module-12-ai-agents-automation",
     title: "Модуль 12 — Автотесты с ИИ-агентами",
     lessons: HANDBOOK_LEARNING_MODULE_12_LESSONS,
+  },
+  {
+    id: "module-13-backend-qa-interview",
+    title: "Модуль 13 — Backend QA: подготовка к собеседованию",
+    lessons: HANDBOOK_LEARNING_MODULE_13_LESSONS,
   },
 ];
 
