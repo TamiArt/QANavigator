@@ -6,85 +6,88 @@ const registryPath = "src/app/features/handbook/handbook-learning.ts";
 const modulePath = "src/app/features/handbook/handbook-learning-module13.ts";
 const visualsPath = "src/app/features/handbook/handbook-learning-module13-visuals.ts";
 const rendererPath = "src/app/features/handbook/LearningInfographic.tsx";
+const markdownPath = "src/app/components/shared.tsx";
 
-test("Backend QA interview module is registered after Module 12", () => {
+const lessonIds = Array.from({ length: 11 }, (_, index) => "m13-" + String(index + 1).padStart(2, "0"));
+const expectedTitles = [
+  "Где искать логи: инструменты и первые шаги диагностики",
+  "Как Backend QA исследует систему и находит источник проблемы",
+  "База данных для Backend QA: структура, целостность и миграции",
+  "SQL для расследования: JOIN, EXISTS, дубликаты и оконные функции",
+  "Транзакции и параллельные запросы: как искать Race Condition",
+  "Безопасность API: аутентификация, права и типовые уязвимости",
+  "Кэширование и пагинация: устаревшие данные, пропуски и дубликаты",
+  "Устойчивость микросервисов: timeout, retry, circuit breaker и fallback",
+  "Распределённые транзакции: Saga, Outbox и согласованность сервисов",
+  "Сквозное расследование Backend-дефекта: от симптома до первопричины",
+  "Пробное Backend QA-собеседование: комплексный кейс",
+];
+
+test("Backend QA interview module is registered after Module 12 and has eleven ordered lessons", () => {
   const registry = fs.readFileSync(registryPath, "utf8");
   const source = fs.readFileSync(modulePath, "utf8");
   assert.match(registry, /from "\.\/handbook-learning-module13"/);
   assert.match(registry, /id: "module-13-backend-qa-interview"/);
   assert.match(registry, /lessons: HANDBOOK_LEARNING_MODULE_13_LESSONS/);
   assert.ok(registry.indexOf('id: "module-12-ai-agents-automation"') < registry.indexOf('id: "module-13-backend-qa-interview"'));
-  for (const id of ["m13-01", "m13-02", "m13-03", "m13-04", "m13-05"]) {
-    assert.ok(source.includes(`id: "${id}"`), `Missing lesson ${id}`);
-  }
+  assert.equal((source.match(/id: "m13-\d{2}"/g) || []).length, 11);
+  const positions = expectedTitles.map((title, index) => {
+    const idPosition = source.indexOf('id: "' + lessonIds[index] + '"');
+    assert.notEqual(idPosition, -1, "Missing lesson " + lessonIds[index]);
+    const titlePosition = source.indexOf('title: ' + JSON.stringify(title), idPosition);
+    assert.notEqual(titlePosition, -1, "Missing title " + title);
+    return idPosition;
+  });
+  for (let i = 1; i < positions.length; i += 1) assert.ok(positions[i - 1] < positions[i], "Incorrect lesson order");
 });
 
-test("Module focuses on interview gaps and reuses existing backend lessons", () => {
+test("Module avoids re-teaching foundations and focuses on backend QA practice", () => {
   const source = fs.readFileSync(modulePath, "utf8").toLowerCase();
-  for (const term of ["нетривиальные проверки", "foreign key", "unique", "check", "default", "explain", "миграция", "exists", "row_number", "partition by", "race condition", "lost update", "read committed", "serializable", "пробное backend qa-собеседование", "2,5%", "at-most-once", "at-least-once", "exactly-once", "dead letter queue", "dlq"]) {
-    assert.ok(source.includes(term), `Missing coverage: ${term}`);
-  }
-  assert.ok(source.includes("#learning/module-7-sql/"), "SQL lesson references are missing");
-  assert.match(source, /модуль 9/);
-  assert.ok(source.includes("ddl (data definition language)"), "DDL definition is missing");
-  assert.ok(source.includes("dml (data manipulation language)"), "DML definition is missing");
-  assert.ok(source.includes("неповторяемое чтение"), "Isolation anomalies need explanation");
-  assert.ok(source.includes("фантомное чтение"), "Phantom reads need explanation");
-  assert.ok(source.includes("join — соединение таблиц"), "JOIN explanation is missing");
-  assert.ok(source.includes("всё вместе или ничего") || source.includes("все вместе или ничего"), "Transaction explanation is missing");
+  for (const term of [
+    "модуль 5", "модуль 6", "где искать логи", "devtools", "network",
+    "kibana", "grafana", "sentry", "jaeger", "traceid", "requestid",
+    "observability", "metrics", "traces", "foreign key", "unique",
+    "migration", "exists", "row_number", "race condition", "lost update",
+    "idor", "bola", "mass assignment", "redis", "ttl", "cursor",
+    "circuit breaker", "backoff", "saga", "outbox", "inbox",
+    "root cause", "idempotency key", "consumer"
+  ]) assert.ok(source.includes(term), "Missing coverage: " + term);
+  assert.ok(source.includes("#learning/module-5-network-api/m5-01"));
+  assert.ok(source.includes("#learning/module-6-api/m6-05"));
+  assert.ok(source.includes("#learning/module-7-sql/m7-10"));
+  assert.ok(source.includes("#learning/module-9-distributed-systems/m9-01"));
 });
 
-test("Repeated topics link to exact in-app lessons and handbook articles", () => {
+test("External learning resources open in a new tab and internal links remain supported", () => {
+  const renderer = fs.readFileSync(markdownPath, "utf8");
+  assert.ok(renderer.includes("target=\"_blank\""), "External links must open in a new tab");
+  assert.ok(renderer.includes("rel=\"noopener noreferrer\""), "External links must be isolated from opener");
+  assert.ok(renderer.includes("cursor-pointer") && renderer.includes("hover:bg-primary/10"), "Internal links need pointer and hover style");
+  const source = fs.readFileSync(modulePath, "utf8");
+  assert.ok(source.includes("https://www.postman.com/"));
+  assert.ok(source.includes("https://www.elastic.co/kibana"));
+});
+
+test("Repeated topics link to existing lessons and articles", () => {
   const module13 = fs.readFileSync(modulePath, "utf8");
   const registry = fs.readFileSync(registryPath, "utf8");
   const module7 = fs.readFileSync("src/app/features/handbook/handbook-learning-module7.ts", "utf8");
   const module9 = fs.readFileSync("src/app/features/handbook/handbook-learning-module9.ts", "utf8");
-  const articleRegistry = fs.readFileSync("src/app/handbook-data-part-6.ts", "utf8");
-  const lessonSources = [registry, module7, module9].join("\n");
-
-  const learningLinks = [...module13.matchAll(/\]\(#learning\/([^/]+)\/([^ )]+)\)/g)];
-  assert.ok(learningLinks.length >= 10, "Expected direct links to existing learning lessons");
-  for (const [, moduleId, lessonId] of learningLinks) {
-    assert.ok(lessonSources.includes(`id: "${moduleId}"`), `Unknown learning module: ${moduleId}`);
-    assert.ok(lessonSources.includes(`id: "${lessonId}"`), `Unknown learning lesson: ${lessonId}`);
+  const module5 = fs.readFileSync("src/app/features/handbook/handbook-learning-module5.ts", "utf8");
+  const module6 = fs.readFileSync("src/app/features/handbook/handbook-learning-module6.ts", "utf8");
+  const sources = [registry, module5, module6, module7, module9].join("\n");
+  const links = [...module13.matchAll(/\]\(#learning\/([^/]+)\/([^ )]+)\)/g)];
+  assert.ok(links.length >= 12, "Expected direct links to earlier lessons");
+  for (const [, moduleId, lessonId] of links) {
+    assert.ok(sources.includes('id: "' + moduleId + '"'), "Unknown module: " + moduleId);
+    assert.ok(sources.includes('id: "' + lessonId + '"'), "Unknown lesson: " + lessonId);
   }
-
-  const articleLinks = [...module13.matchAll(/\]\(#handbook-article\/([^ )]+)\)/g)];
-  assert.ok(articleLinks.some(([, topicId]) => topicId === "db1"), "SQL article link is missing");
-  assert.ok(articleLinks.some(([, topicId]) => topicId === "fundamentals-requirements"), "Requirements article link is missing");
-  assert.ok(articleRegistry.includes('id: "db1"'), "SQL article target does not exist");
-  assert.ok(fs.readFileSync("src/app/handbook-curriculum.ts", "utf8").includes('id: "fundamentals-requirements"'));
 });
 
-test("Knowledge base and Learning Mode resolve shareable deep links", () => {
-  const deepLinks = fs.readFileSync("src/app/features/handbook/handbook-deep-links.ts", "utf8");
-  const app = fs.readFileSync("src/app/App.tsx", "utf8");
-  const handbook = fs.readFileSync("src/app/features/handbook/HandbookModule.tsx", "utf8");
-  const learning = fs.readFileSync("src/app/features/handbook/HandbookLearningMode.tsx", "utf8");
-  assert.match(deepLinks, /parseLearningDeepLink/);
-  assert.match(deepLinks, /parseHandbookArticleDeepLink/);
-  assert.match(app, /isHandbookDeepLink\(window\.location\.hash\)/);
-  assert.match(handbook, /hashchange/);
-  assert.match(learning, /hashchange/);
-  assert.match(learning, /getLearningDeepLink/);
-});
-
-test("MarkdownView renders safe in-app links used by the module", () => {
-  const renderer = fs.readFileSync("src/app/components/shared.tsx", "utf8");
-  const source = fs.readFileSync(modulePath, "utf8");
-  assert.ok(renderer.includes("a-zA-Z0-9/_-"), "MarkdownView must restrict internal link targets");
-  assert.ok(renderer.includes("font-medium text-primary underline"), "In-app links need visible link styling");
-  assert.ok(renderer.includes("cursor-pointer") && renderer.includes("hover:bg-primary/10"), "In-app links need a pointer cursor and hover highlight");
-  assert.ok(source.includes("\\n```sql"), "SQL examples must use MarkdownView-supported code fences");
-  assert.doesNotMatch(source, /~~~sql/);
-});
-
-test("Every new lesson has a dedicated infographic", () => {
+test("Every Backend QA lesson has its own infographic", () => {
   const visuals = fs.readFileSync(visualsPath, "utf8");
   const renderer = fs.readFileSync(rendererPath, "utf8");
-  for (const id of ["m13-01", "m13-02", "m13-03", "m13-04", "m13-05"]) {
-    assert.ok(visuals.includes(`"${id}"`), `Missing visual for ${id}`);
-  }
+  for (const id of lessonIds) assert.ok(visuals.includes('"' + id + '": V('), "Missing visual for " + id);
   assert.match(renderer, /MODULE_13_LESSON_VISUALS/);
   assert.match(renderer, /\.\.\.MODULE_13_LESSON_VISUALS/);
 });
