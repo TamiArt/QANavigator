@@ -63,6 +63,15 @@ test("Knowledge base and Learning Mode resolve shareable deep links", () => {
   assert.match(learning, /getLearningDeepLink/);
 });
 
+test("MarkdownView renders safe in-app links used by the module", () => {
+  const renderer = fs.readFileSync("src/app/components/shared.tsx", "utf8");
+  const source = fs.readFileSync(modulePath, "utf8");
+  assert.match(renderer, /\\[\(\^/);
+  assert.match(renderer, /a-zA-Z0-9\\/_-/);
+  assert.match(source, /\\n```sql/);
+  assert.doesNotMatch(source, /~~~sql/);
+});
+
 test("Every new lesson has a dedicated infographic", () => {
   const visuals = fs.readFileSync(visualsPath, "utf8");
   const renderer = fs.readFileSync(rendererPath, "utf8");
