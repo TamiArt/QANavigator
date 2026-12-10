@@ -26,11 +26,11 @@ test("Module focuses on interview gaps and reuses existing backend lessons", () 
   }
   assert.ok(source.includes("#learning/module-7-sql/"), "SQL lesson references are missing");
   assert.match(source, /модуль 9/);
-  assert.ok(source.includes("DDL (Data Definition Language)"), "DDL definition is missing");
-  assert.ok(source.includes("DML (Data Manipulation Language)"), "DML definition is missing");
-  assert.ok(source.includes("Неповторяемое чтение"), "Isolation anomalies need explanation");
-  assert.ok(source.includes("Фантомное чтение"), "Phantom reads need explanation");
-  assert.ok(source.includes("JOIN — соединение таблиц"), "JOIN explanation is missing");
+  assert.ok(source.includes("ddl (data definition language)"), "DDL definition is missing");
+  assert.ok(source.includes("dml (data manipulation language)"), "DML definition is missing");
+  assert.ok(source.includes("неповторяемое чтение"), "Isolation anomalies need explanation");
+  assert.ok(source.includes("фантомное чтение"), "Phantom reads need explanation");
+  assert.ok(source.includes("join — соединение таблиц"), "JOIN explanation is missing");
   assert.ok(source.includes("всё вместе или ничего") || source.includes("все вместе или ничего"), "Transaction explanation is missing");
 });
 
