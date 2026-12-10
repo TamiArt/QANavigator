@@ -21,7 +21,7 @@ test("Backend QA interview module is registered after Module 12", () => {
 
 test("Module focuses on interview gaps and reuses existing backend lessons", () => {
   const source = fs.readFileSync(modulePath, "utf8").toLowerCase();
-  for (const term of ["нетривиальные проверки", "foreign key", "unique", "check", "default", "explain", "миграция", "exists", "row_number", "partition by", "race condition", "lost update", "read committed", "serializable", "пробное backend qa-собеседование", "2,5%"]) {
+  for (const term of ["нетривиальные проверки", "foreign key", "unique", "check", "default", "explain", "миграция", "exists", "row_number", "partition by", "race condition", "lost update", "read committed", "serializable", "пробное backend qa-собеседование", "2,5%", "at-most-once", "at-least-once", "exactly-once", "dead letter queue", "dlq"]) {
     assert.ok(source.includes(term), `Missing coverage: ${term}`);
   }
   assert.match(source, /модуле 7 — sql/);
