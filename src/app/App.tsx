@@ -14,6 +14,7 @@ import { ReleaseReportModule } from "./features/release-report/ReleaseReportModu
 import { TestDataModule } from "./features/test-data/TestDataModule";
 import { DatabaseWorkbenchModule } from "./features/database-workbench/DatabaseWorkbenchModule";
 import { HandbookModule } from "./features/handbook/HandbookModule";
+import { isHandbookDeepLink } from "./features/handbook/handbook-deep-links";
 import { DocumentationModule } from "./features/documentation/DocumentationModule";
 import { SettingsModule } from "./features/settings/SettingsModule";
 import { ApiTestingModule } from "./features/api-testing/ApiTestingModule";
@@ -64,7 +65,9 @@ const NAV_ITEMS = APP_NAVIGATION.map((item) => ({ ...item, icon: NAV_ICONS[item.
 export default function App() {
   const [theme, setTheme] = useLocalStorage<Theme>(STORAGE_KEYS.theme, "dark", isThemeStorageValue);
   const [language, setLanguage] = useLocalStorage<Language>(STORAGE_KEYS.language, "ru", isLanguageStorageValue);
-  const [activeModule, setActiveModule] = useState<Module>("requirements");
+  const [activeModule, setActiveModule] = useState<Module>(() =>
+    typeof window !== "undefined" && isHandbookDeepLink(window.location.hash) ? "handbook" : "requirements",
+  );
   const [selectedTechnique, setSelectedTechnique] = useState<string | null>(null);
   const [apiKeys, setApiKeys] = useLocalStorage<ApiKeys>(
     STORAGE_KEYS.apiKeys,
