@@ -45,6 +45,10 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
     return () => window.removeEventListener("hashchange", syncLessonFromHash);
   }, []);
 
+  const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
+  const completed = new Set(progress.completedLessonIds);
+  const activeLesson = module.lessons[activeIndex];
+
   React.useEffect(() => {
     if (!activeLesson) return;
     const nextHash = getLearningDeepLink(module.id, activeLesson.id);
@@ -52,10 +56,6 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${nextHash}`);
     }
   }, [module.id, activeLesson?.id]);
-
-  const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
-  const completed = new Set(progress.completedLessonIds);
-  const activeLesson = module.lessons[activeIndex];
   const completedCount = module.lessons.filter((lesson) => completed.has(lesson.id)).length;
   const progressPercent = module.lessons.length
     ? Math.round((completedCount / module.lessons.length) * 100)
