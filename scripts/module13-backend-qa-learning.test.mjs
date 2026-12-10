@@ -24,7 +24,7 @@ test("Module focuses on interview gaps and reuses existing backend lessons", () 
   for (const term of ["нетривиальные проверки", "foreign key", "unique", "check", "default", "explain", "миграция", "exists", "row_number", "partition by", "race condition", "lost update", "read committed", "serializable", "пробное backend qa-собеседование", "2,5%"]) {
     assert.ok(source.includes(term), `Missing coverage: ${term}`);
   }
-  assert.match(source, /модуль 7 — sql/);
+  assert.match(source, /модуле 7 — sql/);
   assert.match(source, /модуль 9/);
 });
 
