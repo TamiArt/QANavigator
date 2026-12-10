@@ -5,12 +5,21 @@ export interface LearningDeepLink {
   lessonIndex: number;
 }
 
+function safelyDecode(value: string): string | null {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+}
+
 export function parseLearningDeepLink(hash: string): LearningDeepLink | null {
   const match = hash.match(/^#learning\/([^/]+)\/([^/]+)$/);
   if (!match) return null;
 
-  const moduleId = decodeURIComponent(match[1]);
-  const lessonId = decodeURIComponent(match[2]);
+  const moduleId = safelyDecode(match[1]);
+  const lessonId = safelyDecode(match[2]);
+  if (!moduleId || !lessonId) return null;
   const moduleIndex = HANDBOOK_LEARNING_MODULES.findIndex((item) => item.id === moduleId);
   if (moduleIndex < 0) return null;
 
@@ -26,7 +35,7 @@ export function getLearningDeepLink(moduleId: string, lessonId: string): string 
 
 export function parseHandbookArticleDeepLink(hash: string): string | null {
   const match = hash.match(/^#handbook-article\/([^/]+)$/);
-  return match ? decodeURIComponent(match[1]) : null;
+  return match ? safelyDecode(match[1]) : null;
 }
 
 export function getHandbookArticleDeepLink(topicId: string): string {
