@@ -66,7 +66,7 @@ test("Handbook exposes a reachable Learning Mode from the knowledge base", () =>
   assert.match(source, /HandbookLearningMode/);
   assert.match(source, /onClick=\{\(\) => setLearningMode\(true\)\}/);
   assert.match(source, /if \(learningMode\)/);
-  assert.match(source, /onBack=\{\(\) => setLearningMode\(false\)\}/);
+  assert.match(source, /onBack=\{\(\) => \{\s*setLearningMode\(false\);/);
 });
 
 test("Learning Mode renders only the active lesson infographic", () => {
