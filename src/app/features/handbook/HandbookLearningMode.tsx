@@ -44,7 +44,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
 
     window.addEventListener("hashchange", syncLessonFromHash);
     return () => window.removeEventListener("hashchange", syncLessonFromHash);
-  }, []);
+  }, [isQuickNavigationPinned]);
 
   const module = HANDBOOK_LEARNING_MODULES[moduleIndex] ?? HANDBOOK_LEARNING_MODULES[0];
   const completed = new Set(progress.completedLessonIds);
@@ -116,7 +116,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   };
 
   const goPrevious = () => {
-    setIsQuickNavigationExpanded(false);
+    if (!isQuickNavigationPinned) setIsQuickNavigationExpanded(false);
     if (module.lessons.length === 0) {
       const previousModuleIndex = moduleIndex - 1;
       if (previousModuleIndex >= 0) {
@@ -134,7 +134,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   };
 
   const goNext = () => {
-    setIsQuickNavigationExpanded(false);
+    if (!isQuickNavigationPinned) setIsQuickNavigationExpanded(false);
     markCompleted();
     if (module.lessons.length === 0) {
       if (moduleIndex < HANDBOOK_LEARNING_MODULES.length - 1) {
