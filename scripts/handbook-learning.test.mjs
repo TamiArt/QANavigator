@@ -235,7 +235,10 @@ test("Learning Mode quick navigation is expanded on entry and collapses after mo
   assert.match(source, /const \[isQuickNavigationExpanded, setIsQuickNavigationExpanded\] = React\.useState\(true\)/);
   assert.match(source, /aria-expanded=\{isQuickNavigationExpanded\}/);
   assert.match(source, /aria-controls="learning-quick-navigation-content"/);
-  assert.match(source, /onClick=\{\(\) => setIsQuickNavigationExpanded\(\(expanded\) => !expanded\)\}/);
+  assert.match(source, /const \[isQuickNavigationPinned, setIsQuickNavigationPinned\] = React\.useState\(false\)/);
+  assert.match(source, /onClick=\{\(\) => \{ if \(!isQuickNavigationPinned\) setIsQuickNavigationExpanded\(\(expanded\) => !expanded\); \}\}/);
+  assert.match(source, /aria-pressed=\{isQuickNavigationPinned\}/);
+  assert.match(source, /if \(!isQuickNavigationPinned\) setIsQuickNavigationExpanded\(\(expanded\) => !expanded\)/);
   assert.match(source, /id="learning-quick-navigation-content" hidden=\{!isQuickNavigationExpanded\}/);
   assert.match(source, /translate\(language, "learning\.quickNavigation"\)/);
   assert.match(source, /HANDBOOK_LEARNING_MODULES\.map/);
