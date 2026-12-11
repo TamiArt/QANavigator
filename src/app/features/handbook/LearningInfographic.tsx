@@ -11,6 +11,7 @@ import { MODULE_9_LESSON_VISUALS } from "./handbook-learning-module9-visuals";
 import { MODULE_10_LESSON_VISUALS } from "./handbook-learning-module10-visuals";
 import { MODULE_11_LESSON_VISUALS, MODULE_12_LESSON_VISUALS } from "./handbook-learning-module11-12-visuals";
 import { MODULE_13_LESSON_VISUALS } from "./handbook-learning-module13-visuals";
+import { MODULE_14_LESSON_VISUALS } from "./handbook-learning-module14-visuals";
 import { useApp } from "../../core/app-context";
 import { getLearningLessonTitle } from "./handbook-learning";
 import { getModuleTitle } from "../../core/i18n";
@@ -154,6 +155,7 @@ const LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
   ...MODULE_11_LESSON_VISUALS,
   ...MODULE_12_LESSON_VISUALS,
   ...MODULE_13_LESSON_VISUALS,
+  ...MODULE_14_LESSON_VISUALS,
 
   "m1-01": V("flow", ["Цель", "Проверка", "Результат"], TestTube2, "blue", [
     { title: "Цель", text: "Получить информацию о качестве продукта." },
