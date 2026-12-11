@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, List, Search, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, List, Pin, Search, X } from "lucide-react";
 import { MarkdownView } from "../../components/shared";
 import { useLocalStorage } from "../../hooks/use-local-storage";
 import { STORAGE_KEYS } from "../../core/constants";
@@ -30,6 +30,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const [activeIndex, setActiveIndex] = React.useState(initialDeepLink?.lessonIndex ?? 0);
   const [search, setSearch] = React.useState("");
   const [isQuickNavigationExpanded, setIsQuickNavigationExpanded] = React.useState(true);
+  const [isQuickNavigationPinned, setIsQuickNavigationPinned] = React.useState(false);
   const lessonArticleRef = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
@@ -38,7 +39,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
       if (!target) return;
       setModuleIndex(target.moduleIndex);
       setActiveIndex(target.lessonIndex);
-      setIsQuickNavigationExpanded(false);
+      if (!isQuickNavigationPinned) setIsQuickNavigationExpanded(false);
     };
 
     window.addEventListener("hashchange", syncLessonFromHash);
@@ -92,7 +93,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
   const selectModule = (index: number) => {
     setModuleIndex(index);
     setActiveIndex(0);
-    setIsQuickNavigationExpanded(false);
+    if (!isQuickNavigationPinned) setIsQuickNavigationExpanded(false);
     scrollToLesson();
   };
 
@@ -260,9 +261,21 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
             <List className="h-4 w-4 text-primary" />
             {translate(language, "learning.quickNavigation")}
           </span>
-          {isQuickNavigationExpanded
-            ? <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
-            : <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
+          <span className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              aria-label={language === "en" ? (isQuickNavigationPinned ? "Unpin quick navigation" : "Pin quick navigation open") : (isQuickNavigationPinned ? "Открепить быструю навигацию" : "Закрепить быструю навигацию в раскрытом виде")}
+              aria-pressed={isQuickNavigationPinned}
+              title={language === "en" ? (isQuickNavigationPinned ? "Unpin navigation" : "Keep navigation expanded") : (isQuickNavigationPinned ? "Открепить панель" : "Оставить панель раскрытой")}
+              onClick={(event) => { event.stopPropagation(); setIsQuickNavigationPinned((pinned) => { const next = !pinned; if (next) setIsQuickNavigationExpanded(true); return next; }); }}
+              className={`rounded-md p-1 transition-colors ${isQuickNavigationPinned ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+            >
+              <Pin className={`h-3.5 w-3.5 ${isQuickNavigationPinned ? "fill-current" : ""}`} />
+            </button>
+            {isQuickNavigationExpanded
+              ? <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
+              : <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
+          </span>
         </button>
 
         <div id="learning-quick-navigation-content" hidden={!isQuickNavigationExpanded}>
