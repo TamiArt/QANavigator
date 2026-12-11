@@ -245,6 +245,6 @@ test("Learning Mode quick navigation is expanded on entry and collapses after mo
   assert.match(source, /module\.lessons\.map/);
   assert.match(source, /const selectModule = \(index: number\) => \{[\s\S]*?setIsQuickNavigationExpanded\(false\)/);
   assert.match(source, /const selectLesson = \(index: number\) => \{[\s\S]*?setIsQuickNavigationExpanded\(false\)/);
-  assert.match(source, /const goNext = \(\) => \{\s*setIsQuickNavigationExpanded\(false\)/);
-  assert.match(source, /const goPrevious = \(\) => \{\s*setIsQuickNavigationExpanded\(false\)/);
+  assert.match(source, /const goNext = \\(\\) => \\{\\s*if \\(!isQuickNavigationPinned\\) setIsQuickNavigationExpanded\\(false\\);\\s*markCompleted\\(\\);/);
+  assert.match(source, /const goPrevious = \\(\\) => \\{\\s*if \\(!isQuickNavigationPinned\\) setIsQuickNavigationExpanded\\(false\\);/);
 });
