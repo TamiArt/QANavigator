@@ -68,7 +68,7 @@ test("Quick navigation pin is opt-in and prevents automatic collapsing", () => {
   assert.match(source, /isQuickNavigationPinned, setIsQuickNavigationPinned/);
   assert.match(source, /aria-pressed=\{isQuickNavigationPinned\}/);
   assert.match(source, /<Pin className=/);
-  assert.doesNotMatch(source, /<button[\\s\\S]*?<button/, "Pin must not be nested inside the navigation toggle button");
+  assert.match(source, /aria-expanded=\\{isQuickNavigationExpanded\\}[\\s\\S]*?<\\/button>\\s*<button[\\s\\S]*?aria-pressed=\\{isQuickNavigationPinned\\}/, "Pin must be a sibling of the navigation toggle button");
   assert.match(source, /if \(!isQuickNavigationPinned\) setIsQuickNavigationExpanded\(false\)/);
   assert.match(source, /if \(!isQuickNavigationPinned\) setIsQuickNavigationExpanded\(\(expanded\) => !expanded\)/);
   assert.match(source, /setIsQuickNavigationExpanded\(true\)/);
