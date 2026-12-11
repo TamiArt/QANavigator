@@ -72,8 +72,8 @@ test("Quick navigation pin is opt-in and prevents automatic collapsing", () => {
 
 test("Markdown renderer scopes ordered list counters to each contiguous list", () => {
   const source = fs.readFileSync("src/app/components/shared.tsx", "utf8");
-  assert.match(source, /<ol className="my-1">/);
-  assert.match(source, /<ul className="my-1">/);
+  assert.match(source, /<ol class="my-1">/);
+  assert.match(source, /<ul class="my-1">/);
   assert.match(source, /list-decimal/);
-  assert.match(source, /otherwise share the browser list-item counter/);
+  assert.match(source, /ordered counters reset/);
 });
