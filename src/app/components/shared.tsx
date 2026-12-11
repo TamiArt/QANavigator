@@ -185,7 +185,9 @@ export function MarkdownView({ content, compact = false, extraCompactLists = fal
     .replace(/\n/g, '<br/>')
     // Keep consecutive list items together; injected <br/> tags create visible gaps between them.
     .replace(/<\/li>(?:<br\/>)+(?=<li\b)/g, "</li>")
-    // Wrap every contiguous list in its own semantic container. Standalone list items\n    // otherwise share the browser list-item counter across unrelated paragraphs.\n    .replace(/((?:<li class="[^"]*list-decimal[^"]*">[\\s\\S]*?<\\/li>)+)/g, (list) => `<ol class="my-1">${list}</ol>`)\n    .replace(/((?:<li class="[^"]*list-disc[^"]*">[\\s\\S]*?<\\/li>)+)/g, (list) => `<ul class="my-1">${list}</ul>`)
+    // Wrap each contiguous list in its own semantic container so ordered counters reset.
+    .replace(/((?:<li class="[^"]*list-decimal[^"]*">[\s\S]*?<\/li>)+)/g, (list) => `<ol class="my-1">${list}</ol>`)
+    .replace(/((?:<li class="[^"]*list-disc[^"]*">[\s\S]*?<\/li>)+)/g, (list) => `<ul class="my-1">${list}</ul>`)
     // Keep a list directly under its heading without injected line-break spacing.
     .replace(/<\/h([1-6])>(?:<br\/>)+(?=<li\b)/g, "</h$1>");
   return (
