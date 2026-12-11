@@ -271,7 +271,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
             aria-label={language === "en" ? (isQuickNavigationPinned ? "Unpin quick navigation" : "Pin quick navigation open") : (isQuickNavigationPinned ? "Открепить быструю навигацию" : "Закрепить быструю навигацию в раскрытом виде")}
             aria-pressed={isQuickNavigationPinned}
             title={language === "en" ? (isQuickNavigationPinned ? "Unpin navigation" : "Keep navigation expanded") : (isQuickNavigationPinned ? "Открепить панель" : "Оставить панель раскрытой")}
-            onClick={() => { setIsQuickNavigationPinned((pinned) => { const next = !pinned; if (next) setIsQuickNavigationExpanded(true); return next; }); }}
+            onClick={() => { const nextPinned = !isQuickNavigationPinned; setIsQuickNavigationPinned(nextPinned); if (nextPinned) setIsQuickNavigationExpanded(true); }}
             className={isQuickNavigationPinned ? "rounded-md bg-primary/10 p-1 text-primary transition-colors" : "rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"}
           >
             <Pin className={isQuickNavigationPinned ? "h-3.5 w-3.5 fill-current" : "h-3.5 w-3.5"} />
