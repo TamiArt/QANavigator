@@ -99,7 +99,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
 
   const selectLesson = (index: number) => {
     setActiveIndex(index);
-    setIsQuickNavigationExpanded(false);
+    if (!isQuickNavigationPinned) setIsQuickNavigationExpanded(false);
     scrollToLesson();
   };
 
@@ -215,7 +215,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
                     setModuleIndex(result.moduleIndex);
                     setActiveIndex(result.lessonIndex);
                     setSearch("");
-                    setIsQuickNavigationExpanded(false);
+                    if (!isQuickNavigationPinned) setIsQuickNavigationExpanded(false);
                     scrollToLesson();
                   };
 
@@ -254,7 +254,7 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
           type="button"
           aria-expanded={isQuickNavigationExpanded}
           aria-controls="learning-quick-navigation-content"
-          onClick={() => setIsQuickNavigationExpanded((expanded) => !expanded)}
+          onClick={() => { if (!isQuickNavigationPinned) setIsQuickNavigationExpanded((expanded) => !expanded); }}
           className="flex min-h-8 w-full items-center justify-between gap-2 text-left"
         >
           <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
