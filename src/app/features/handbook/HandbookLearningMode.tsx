@@ -250,33 +250,33 @@ export function HandbookLearningMode({ onBack }: { onBack: () => void }) {
         aria-label={language === "en" ? "Module and lesson navigation" : "Навигация по модулям и темам"}
         className="sticky top-2 z-20 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-sm backdrop-blur"
       >
-        <button
-          type="button"
-          aria-expanded={isQuickNavigationExpanded}
-          aria-controls="learning-quick-navigation-content"
-          onClick={() => { if (!isQuickNavigationPinned) setIsQuickNavigationExpanded((expanded) => !expanded); }}
-          className="flex min-h-8 w-full items-center justify-between gap-2 text-left"
-        >
-          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            <List className="h-4 w-4 text-primary" />
-            {translate(language, "learning.quickNavigation")}
-          </span>
-          <span className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              aria-label={language === "en" ? (isQuickNavigationPinned ? "Unpin quick navigation" : "Pin quick navigation open") : (isQuickNavigationPinned ? "Открепить быструю навигацию" : "Закрепить быструю навигацию в раскрытом виде")}
-              aria-pressed={isQuickNavigationPinned}
-              title={language === "en" ? (isQuickNavigationPinned ? "Unpin navigation" : "Keep navigation expanded") : (isQuickNavigationPinned ? "Открепить панель" : "Оставить панель раскрытой")}
-              onClick={(event) => { event.stopPropagation(); setIsQuickNavigationPinned((pinned) => { const next = !pinned; if (next) setIsQuickNavigationExpanded(true); return next; }); }}
-              className={`rounded-md p-1 transition-colors ${isQuickNavigationPinned ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-            >
-              <Pin className={`h-3.5 w-3.5 ${isQuickNavigationPinned ? "fill-current" : ""}`} />
-            </button>
+        <div className="flex min-h-8 w-full items-center justify-between gap-2">
+          <button
+            type="button"
+            aria-expanded={isQuickNavigationExpanded}
+            aria-controls="learning-quick-navigation-content"
+            onClick={() => { if (!isQuickNavigationPinned) setIsQuickNavigationExpanded((expanded) => !expanded); }}
+            className="flex min-h-8 min-w-0 flex-1 items-center justify-between gap-2 text-left"
+          >
+            <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <List className="h-4 w-4 text-primary" />
+              {translate(language, "learning.quickNavigation")}
+            </span>
             {isQuickNavigationExpanded
               ? <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
               : <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
-          </span>
-        </button>
+          </button>
+          <button
+            type="button"
+            aria-label={language === "en" ? (isQuickNavigationPinned ? "Unpin quick navigation" : "Pin quick navigation open") : (isQuickNavigationPinned ? "Открепить быструю навигацию" : "Закрепить быструю навигацию в раскрытом виде")}
+            aria-pressed={isQuickNavigationPinned}
+            title={language === "en" ? (isQuickNavigationPinned ? "Unpin navigation" : "Keep navigation expanded") : (isQuickNavigationPinned ? "Открепить панель" : "Оставить панель раскрытой")}
+            onClick={() => { setIsQuickNavigationPinned((pinned) => { const next = !pinned; if (next) setIsQuickNavigationExpanded(true); return next; }); }}
+            className={isQuickNavigationPinned ? "rounded-md bg-primary/10 p-1 text-primary transition-colors" : "rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"}
+          >
+            <Pin className={isQuickNavigationPinned ? "h-3.5 w-3.5 fill-current" : "h-3.5 w-3.5"} />
+          </button>
+        </div>
 
         <div id="learning-quick-navigation-content" hidden={!isQuickNavigationExpanded}>
           <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-3 xl:grid-cols-5" role="group" aria-label={translate(language, "learning.moduleChoice")}>
