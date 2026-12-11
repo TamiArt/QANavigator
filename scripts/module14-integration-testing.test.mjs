@@ -38,6 +38,8 @@ test("Module 14 links to existing foundation lessons instead of re-teaching them
   const source = fs.readFileSync(modulePath, "utf8");
   for (const href of [
     "#learning/module-9-distributed-systems/m9-01",
+    "#learning/module-5-network-api/m5-13",
+    "#learning/module-6-api/m6-08",
     "#learning/module-9-distributed-systems/m9-02",
     "#learning/module-9-distributed-systems/m9-03",
     "#learning/module-9-distributed-systems/m9-04",
@@ -46,6 +48,7 @@ test("Module 14 links to existing foundation lessons instead of re-teaching them
     "#learning/module-13-backend-qa-interview/m13-09",
     "#learning/module-7-sql/m7-07",
     "#learning/module-13-backend-qa-interview/m13-03",
+    "#learning/module-13-backend-qa-interview/m13-04",
   ]) assert.ok(source.includes(href), "Missing foundation link: " + href);
 });
 
