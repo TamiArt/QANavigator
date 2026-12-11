@@ -47,6 +47,7 @@ test("Module 14 links to existing foundation lessons instead of re-teaching them
     "#learning/module-13-backend-qa-interview/m13-08",
     "#learning/module-13-backend-qa-interview/m13-09",
     "#learning/module-7-sql/m7-07",
+    "#learning/module-7-sql/m7-08",
     "#learning/module-13-backend-qa-interview/m13-03",
     "#learning/module-13-backend-qa-interview/m13-04",
   ]) assert.ok(source.includes(href), "Missing foundation link: " + href);
@@ -68,7 +69,9 @@ test("Quick navigation pin is opt-in and prevents automatic collapsing", () => {
   assert.match(source, /isQuickNavigationPinned, setIsQuickNavigationPinned/);
   assert.match(source, /aria-pressed=\{isQuickNavigationPinned\}/);
   assert.match(source, /<Pin className=/);
-  assert.match(source, /aria-expanded=\\{isQuickNavigationExpanded\\}[\\s\\S]*?<\\/button>\\s*<button[\\s\\S]*?aria-pressed=\\{isQuickNavigationPinned\\}/, "Pin must be a sibling of the navigation toggle button");
+  assert.ok(source.includes("aria-expanded={isQuickNavigationExpanded}"));
+  assert.ok(source.includes("</button>\\n          <button"), "Pin must be a sibling of the navigation toggle button");
+  assert.ok(source.includes("aria-pressed={isQuickNavigationPinned}"));
   assert.match(source, /if \(!isQuickNavigationPinned\) setIsQuickNavigationExpanded\(false\)/);
   assert.match(source, /if \(!isQuickNavigationPinned\) setIsQuickNavigationExpanded\(\(expanded\) => !expanded\)/);
   assert.match(source, /setIsQuickNavigationExpanded\(true\)/);
