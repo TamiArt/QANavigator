@@ -42,7 +42,7 @@
     "check:staged-diff": "node scripts/check-staged-diff.mjs",
     "prepare": "husky",
     "test:module13-backend-qa-learning": "node --test scripts/module13-backend-qa-learning.test.mjs",
-    "test:module14-integration-testing": "node --test scripts/module14-integration-testing.test.mjs",
+    "test:module14-integration-testing": "node --test scripts/module14-integration-testing.test.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
