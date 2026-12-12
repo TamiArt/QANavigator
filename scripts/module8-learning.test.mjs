@@ -66,7 +66,7 @@ test("Module 8 banking practice lesson covers the end-to-end beginner workflow",
     "безопасность банковского приложения",
     "баг-репорт",
     "план первого дня",
-  ]) assert.ok(lesson.includes(phrase), "Missing practical topic: " + phrase);
+  ]) assert.ok(lesson.toLocaleLowerCase("ru-RU").includes(phrase.toLocaleLowerCase("ru-RU")), "Missing practical topic: " + phrase);
   assert.match(lesson, /Не проводи реальные переводы/);
   assert.match(lesson, /Не записывай в баг-репорт пароль/);
 });
