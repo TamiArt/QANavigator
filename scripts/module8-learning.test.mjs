@@ -47,7 +47,7 @@ test("Module 8 lesson templates contain only the expected template delimiters", 
     for (let cursor = index - 1; cursor >= 0 && source[cursor] === String.fromCharCode(92); cursor -= 1) precedingBackslashes += 1;
     if (precedingBackslashes % 2 === 0) unescapedCount += 1;
   }
-  assert.equal(unescapedCount, 20, "Only nine lesson template openings and closings may use unescaped backticks");
+  assert.equal(unescapedCount, 20, "Only ten lesson template openings and closings may use unescaped backticks");
 });
 
 test("Module 8 banking practice lesson covers the end-to-end beginner workflow", () => {
@@ -67,6 +67,6 @@ test("Module 8 banking practice lesson covers the end-to-end beginner workflow",
     "баг-репорт",
     "план первого дня",
   ]) assert.ok(lesson.includes(phrase), "Missing practical topic: " + phrase);
-  assert.match(lesson, /не проводи реальные переводы/);
-  assert.match(lesson, /не записывай в баг-репорт пароль/);
+  assert.match(lesson, /Не проводи реальные переводы/);
+  assert.match(lesson, /Не записывай в баг-репорт пароль/);
 });
