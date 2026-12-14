@@ -53,7 +53,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
   const titles = [
     "Виды ИИ-агентов для QA: IDE, фреймворки, платформы и специнструменты",
     "IDE для QA: проект, терминал, Git и отладка",
-    "Создание своего ИИ-агента: GitHub Codespaces и Hermes Agent",
+    "Создание бесплатного ИИ-агента для QA: Antigravity и Codex",
     "Создание автотестов с агентом: от требования до проверенного теста",
     "Автотестовый фреймворк: Playwright, структура и поддержка",
     "GitHub Actions и Jenkins: запуск автотестов в CI",
@@ -70,10 +70,24 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "prompt injection", "traceId", "GitHub Codespaces", "Copilot Free", ".github/copilot-instructions.md", "120 core-hours", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "Gemini Code Assist", "GitHub Actions", ".github/workflows/playwright.yml", "pull_request", "workflow_dispatch", "playwright-results", "retention-days", "AGENTS.md", "Hermes Agent", "NousResearch", "Local Models", "llama.cpp", "approvals.mode", "WSL2", "MIT License"]) {
+  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "Prompt injection", "traceId", "Google Antigravity", "OpenAI Codex", "Claude Code", "Qwen Code", "AGENTS.md", "antigravity.google/download", "Request Review", "еженедельно", "Codex Cloud", "15.04.2026", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "GitHub Actions", ".github/workflows/playwright.yml", "pull_request", "workflow_dispatch", "playwright-results", "retention-days", "SKILL.md", "evaluation", "multi-agent"]) {
     assert.ok(source.includes(term), `Missing AI-agent topic: ${term}`);
   }
 });
+
+test("Module 12 gives a no-payment beginner path to configure and use an agent", () => {
+  const source = fs.readFileSync(agentsPath, "utf8");
+  const lesson = source.match(/id: "m12-03",[\s\S]*?content: String\.raw`([\s\S]*?)`,\n  },/);
+  assert.ok(lesson, "Missing practical agent setup lesson");
+  const content = lesson[1];
+  for (const term of ["Windows", "личный Google-аккаунт", "API-ключ", "AGENTS.md", "Open Folder", "Request Review", "Пока ничего не изменяй", "git clone", "git switch", "git diff", "Codex", "Claude Code", "Qwen OAuth"]) {
+    assert.ok(content.includes(term), `Missing beginner setup step: ${term}`);
+  }
+  assert.match(content, /платный план Pro\/Max/);
+  assert.match(content, /Не подключай платную подписку/);
+  assert.match(content, /Не делай commit, push или deploy/);
+  assert.match(content, /дождись обновления/);
+});;
 
 test("Every new lesson has a dedicated infographic and visual maps are registered", () => {
   const visuals = fs.readFileSync(visualsPath, "utf8");
