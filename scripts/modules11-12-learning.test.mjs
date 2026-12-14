@@ -86,7 +86,7 @@ test("Module 12 gives a no-payment beginner path to configure and use an agent",
   assert.match(content, /платный план Pro\/Max/);
   assert.match(content, /Не подключай платную подписку/);
   assert.match(content, /Не делай commit, push или deploy/);
-  assert.match(content, /дождись обновления/);
+  assert.match(content, /дождись сброса/);
 });
 
 test("Every new lesson has a dedicated infographic and visual maps are registered", () => {
