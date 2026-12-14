@@ -11,6 +11,7 @@ import { MODULE_9_LESSON_VISUALS } from "./handbook-learning-module9-visuals";
 import { MODULE_10_LESSON_VISUALS } from "./handbook-learning-module10-visuals";
 import { MODULE_11_LESSON_VISUALS, MODULE_12_LESSON_VISUALS } from "./handbook-learning-module11-12-visuals";
 import { MODULE_13_LESSON_VISUALS } from "./handbook-learning-module13-visuals";
+import { MODULE_14_LESSON_VISUALS } from "./handbook-learning-module14-visuals";
 import { useApp } from "../../core/app-context";
 import { getLearningLessonTitle } from "./handbook-learning";
 import { getModuleTitle } from "../../core/i18n";
@@ -154,6 +155,7 @@ const LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
   ...MODULE_11_LESSON_VISUALS,
   ...MODULE_12_LESSON_VISUALS,
   ...MODULE_13_LESSON_VISUALS,
+  ...MODULE_14_LESSON_VISUALS,
 
   "m1-01": V("flow", ["Цель", "Проверка", "Результат"], TestTube2, "blue", [
     { title: "Цель", text: "Получить информацию о качестве продукта." },
@@ -739,6 +741,15 @@ const LESSON_VISUALS: Partial<Record<string, LessonVisual>> = {
     { title: "Developer Options", text: "USB debugging, показ касаний и диагностические настройки." },
     { title: "Root / Jailbreak", text: "Специализированная лабораторная среда с повышенными рисками безопасности." },
   ], "Используй диагностические возможности осознанно и не допускай утечки секретов в логах."),
+  "m8-10": V("flow", ["Задача", "Требования", "Окружение", "Проверки", "Диагностика", "Отчёт"], Smartphone, "mint", [
+    { icon: ClipboardList, title: "1. Получить контекст", text: "Уточнить требования, макеты, сборку, QA/staging, тестовые аккаунты, роли, лимиты и правила банковских операций." },
+    { icon: Smartphone, title: "2. Подготовить инструменты", text: "Android Studio/AVD, Xcode Simulator, ADB, Postman или Bruno, Charles/Proxyman, Crashlytics/Sentry, Appium/Maestro и систему тест-кейсов." },
+    { icon: Users, title: "3. Подготовить данные", text: "Тестовые пользователи, счета, карты, статусы, лимиты и синтетические данные. Никаких реальных переводов и секретов." },
+    { icon: CheckCircle2, title: "4. Проверить функции", text: "Установка, вход, баланс, история, переводы, платежи, карты, выход; позитивные и негативные сценарии." },
+    { icon: ShieldCheck, title: "5. Проверить риски", text: "Доступ только к своим данным, защита сессии, маскирование секретов, корректные разрешения и отсутствие двойного списания." },
+    { icon: Network, title: "6. Найти причину", text: "Сопоставить UI, API, HTTP-ответ, request ID и логи; при таймауте сначала уточнить статус операции, а не повторять запрос наугад." },
+    { icon: Bug, title: "7. Зафиксировать результат", text: "Тест-кейс, Pass/Fail/Blocked, баг-репорт с окружением, шагами, ожидаемым и фактическим результатом без чувствительных данных." },
+  ], "Банковский QA проверяет: правильный пользователь, правильная сумма, ровно одна операция и корректный итоговый баланс."),
   "m8-09": V("network", ["Interview","Platforms","Activity","Sniffers","Builds","Service Worker"], Smartphone, "blue", [
     { title: "Mobile vs Web", text: "Мобильное приложение зависит от ОС, устройства, сенсоров, разрешений, установки и обновления сборок; веб чаще обновляется серверным деплоем." },
     { title: "Android vs iOS", text: "Сравни магазины и распространение, сборку/подпись, beta testing, гайдлайны, разрешения и фрагментацию устройств." },
