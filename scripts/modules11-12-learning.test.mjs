@@ -70,7 +70,7 @@ test("AI agents module covers IDE, test creation, Jenkins, reports, harness, MCP
     assert.ok(position > previous, `Missing or misordered lesson: ${title}`);
     previous = position;
   }
-  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "Prompt injection", "traceId", "Google Antigravity", "OpenAI Codex", "Claude Code", "Qwen Code", "AGENTS.md", "antigravity.google/download", "Request Review", "еженедельно", "Codex Cloud", "15.04.2026", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "GitHub Actions", ".github/workflows/playwright.yml", "pull_request", "workflow_dispatch", "playwright-results", "retention-days", "SKILL.md", "evaluation", "multi-agent"]) {
+  for (const term of ["Playwright", "Jenkinsfile", "JUnit XML", "Allure", "Harness", "MCP", "RAG", "Model Context Protocol", "Permissions", "Prompt injection", "traceId", "Google Antigravity", "OpenAI Codex", "Claude Code", "Qwen Code", "AGENTS.md", "antigravity.google/download", "Request Review", "еженедельно", "Codex Cloud", "15.04.2026", "KaneAI", "mabl", "Applitools Eyes", "self-healing", "GitHub Actions", ".github/workflows/playwright.yml", "pull_request", "workflow_dispatch", "playwright-results", "retention-days", "SKILL.md", "evaluation", "multi-agent", "Human-in-the-loop"]) {
     assert.ok(source.includes(term), `Missing AI-agent topic: ${term}`);
   }
 });
