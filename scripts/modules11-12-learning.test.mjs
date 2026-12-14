@@ -83,7 +83,7 @@ test("Module 12 gives a no-payment beginner path to configure and use an agent",
   for (const term of ["Windows", "личный Google-аккаунт", "API-ключ", "AGENTS.md", "Open Folder", "Request Review", "Пока ничего не изменяй", "git clone", "git switch", "git diff", "Codex", "Claude Code", "Qwen OAuth"]) {
     assert.ok(content.includes(term), `Missing beginner setup step: ${term}`);
   }
-  assert.match(content, /платный план Pro\/Max/);
+  assert.match(content, /платным планам Pro\/Max/);
   assert.match(content, /не подключай платную подписку/i);
   assert.match(content, /Не делай commit, push или deploy/);
   assert.match(content, /дождись сброса/);
