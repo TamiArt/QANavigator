@@ -87,7 +87,7 @@ test("Module 12 gives a no-payment beginner path to configure and use an agent",
   assert.match(content, /Не подключай платную подписку/);
   assert.match(content, /Не делай commit, push или deploy/);
   assert.match(content, /дождись обновления/);
-});;
+});
 
 test("Every new lesson has a dedicated infographic and visual maps are registered", () => {
   const visuals = fs.readFileSync(visualsPath, "utf8");
